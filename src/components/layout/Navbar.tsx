@@ -86,7 +86,7 @@ const Navbar = ({
         }`}
         style={
           isScrolled || isTerminalMode
-            ? { backgroundColor: "rgb(var(--color-bg-rgb) / 0.92)" }
+            ? { backgroundColor: "rgba(var(--color-bg-rgb), 0.92)" }
             : undefined
         }
       >

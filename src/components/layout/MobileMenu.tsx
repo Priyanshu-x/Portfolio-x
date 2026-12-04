@@ -56,7 +56,7 @@ const MobileMenu = ({
       aria-modal="true"
       aria-label="Mobile navigation"
       className="fixed inset-0 z-50 md:hidden backdrop-blur-md flex flex-col justify-between px-5 py-6"
-      style={{ backgroundColor: "rgb(var(--color-bg-rgb) / 0.97)" }}
+      style={{ backgroundColor: "rgba(var(--color-bg-rgb), 0.97)" }}
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">

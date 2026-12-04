@@ -3,6 +3,7 @@ import { ProjectItem } from "@/data/portfolio";
 import Reveal from "@/motion/Reveal";
 import BlackBoxDiagram from "./BlackBoxDiagram";
 import WfaOverviewVisual from "./WfaOverviewVisual";
+import ProjectScreenshotFeed from "./ProjectScreenshotFeed";
 
 interface FeaturedProjectProps {
   project: ProjectItem;
@@ -10,6 +11,12 @@ interface FeaturedProjectProps {
 }
 
 const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) => {
+  const screenshots = project.images?.length
+    ? project.images
+    : project.image
+      ? [project.image]
+      : [];
+
   const renderVisual = () => {
     if (project.visualType === "architecture") {
       return <BlackBoxDiagram />;
@@ -17,16 +24,13 @@ const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) =>
     if (project.visualType === "release-brief") {
       return <WfaOverviewVisual />;
     }
-    if (project.image) {
+    if (screenshots.length > 0) {
       return (
-        <div className="group/img w-full aspect-[16/10] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden relative">
-          <img
-            src={project.image}
-            alt={`${project.title} application screenshot`}
-            loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.02]"
-          />
-        </div>
+        <ProjectScreenshotFeed
+          images={screenshots}
+          title={project.title}
+          roundedClassName="rounded-[var(--radius-card)]"
+        />
       );
     }
     return null;

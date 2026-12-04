@@ -3,6 +3,7 @@ import { projects } from "@/data/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/motion/Reveal";
 import FeaturedProject from "./FeaturedProject";
+import ProjectScreenshotFeed from "./ProjectScreenshotFeed";
 
 const ProjectsSection = () => {
   const featured = projects.filter((p) => p.featured);
@@ -46,6 +47,11 @@ const ProjectsSection = () => {
           <div className="editorial-grid gap-y-8">
             {additional.map((project, idx) => {
               const isPortrait = project.imageOrientation === "portrait";
+              const screenshots = project.images?.length
+                ? project.images
+                : project.image
+                  ? [project.image]
+                  : [];
               return (
                 <Reveal
                   key={project.title}
@@ -62,13 +68,14 @@ const ProjectsSection = () => {
                     /* Dedicated horizontal spread for vertical mobile screenshot (FocusLock) */
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                       <div className="md:col-span-4 flex justify-center">
-                        {project.image && (
-                          <div className="w-44 aspect-[9/19] rounded-[18px] border border-[var(--color-border-hover)] bg-[var(--color-bg)] p-1.5 overflow-hidden">
-                            <img
-                              src={project.image}
-                              alt={`${project.title} Android screenshot`}
-                              loading="lazy"
-                              className="w-full h-full object-cover rounded-[12px]"
+                        {screenshots.length > 0 && (
+                          <div className="w-44 rounded-[18px] border border-[var(--color-border-hover)] bg-[var(--color-bg)] p-1.5 overflow-hidden">
+                            <ProjectScreenshotFeed
+                              images={screenshots}
+                              title={project.title}
+                              aspectClassName="aspect-[9/19]"
+                              roundedClassName="rounded-[12px]"
+                              compactIndicator
                             />
                           </div>
                         )}
@@ -127,15 +134,12 @@ const ProjectsSection = () => {
                           </span>
                         </div>
 
-                        {project.image && (
-                          <div className="group/img w-full aspect-[16/10] rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] overflow-hidden">
-                            <img
-                              src={project.image}
-                              alt={`${project.title} screenshot`}
-                              loading="lazy"
-                              className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/img:scale-[1.02]"
-                            />
-                          </div>
+                        {screenshots.length > 0 && (
+                          <ProjectScreenshotFeed
+                            images={screenshots}
+                            title={project.title}
+                            roundedClassName="rounded-[var(--radius-control)]"
+                          />
                         )}
 
                         <h4 className="font-display text-xl font-semibold text-[var(--color-text)] tracking-tight">

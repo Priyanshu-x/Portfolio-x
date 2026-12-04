@@ -63,4 +63,11 @@ describe("portfolio data & architecture integrity", () => {
       "contact",
     ]);
   });
+
+  it("provides multi-screenshot click feeds for Kaizen, File-Board, Chattr, and FocusLock", () => {
+    for (const name of ["Kaizen", "File-Board", "Chattr", "FocusLock"]) {
+      const project = projects.find((p) => p.title === name);
+      expect(project?.images?.length ?? 0).toBeGreaterThan(1);
+    }
+  });
 });

@@ -8,6 +8,7 @@ export interface ProjectItem {
   tech: string[];
   status: string;
   image?: string;
+  images?: string[];
   imageOrientation?: "landscape" | "portrait";
   visualType: "screenshot" | "architecture" | "release-brief";
   visualCaption?: string;
@@ -123,6 +124,7 @@ export const projects: ProjectItem[] = [
     tech: ["React", "Vite", "Tailwind CSS", "Firebase", "Node.js", "Express", "MongoDB"],
     status: "Live",
     image: "/kaizen.png",
+    images: ["/kaizen.png", "/kaizen-2.png", "/kaizen-3.png", "/kaizen-4.png", "/kaizen-5.png"],
     imageOrientation: "landscape",
     visualType: "screenshot",
     link: "https://kaizen-log.vercel.app/",
@@ -144,6 +146,7 @@ export const projects: ProjectItem[] = [
     tech: ["Flask", "Python", "PostgreSQL", "Redis", "SQLite/MySQL", "Bootstrap"],
     status: "Live",
     image: "/file-board.png",
+    images: ["/file-board.png", "/file-board-2.png", "/file-board-3.png", "/file-board-4.png"],
     imageOrientation: "landscape",
     visualType: "screenshot",
     link: "https://file-board.onrender.com/",
@@ -165,6 +168,7 @@ export const projects: ProjectItem[] = [
     tech: ["React", "Node.js", "Express", "Socket.IO", "MongoDB", "Cloudinary", "JWT"],
     status: "Live",
     image: "/chattr.png",
+    images: ["/chattr.png", "/chattr-2.png", "/chattr-3.png", "/chattr-4.png", "/chattr-5.png"],
     imageOrientation: "landscape",
     visualType: "screenshot",
     link: "https://chattr-x.onrender.com/",
@@ -186,6 +190,7 @@ export const projects: ProjectItem[] = [
     tech: ["Android", "Flutter", "Kotlin/Java"],
     status: "Completed",
     image: "/focus-lock.png",
+    images: ["/focus-lock.png", "/focus-lock-2.png", "/focus-lock-3.png", "/focus-lock-4.jpg"],
     imageOrientation: "portrait",
     visualType: "screenshot",
     github: "https://github.com/Priyanshu-x/focuslock",
