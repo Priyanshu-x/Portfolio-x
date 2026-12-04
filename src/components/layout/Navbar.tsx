@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
-import { Terminal, LayoutGrid, Menu, Command as CommandIcon } from "lucide-react";
+import { Terminal, LayoutGrid, Menu, Command as CommandIcon, Sun, Moon } from "lucide-react";
+import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import { NAV_ITEMS } from "./navigation";
 import MobileMenu from "./MobileMenu";
 
@@ -7,12 +8,16 @@ interface NavbarProps {
   isTerminalMode: boolean;
   onToggleMode: () => void;
   onOpenCommandPalette?: () => void;
+  theme: PortfolioTheme;
+  onToggleTheme: () => void;
 }
 
 const Navbar = ({
   isTerminalMode,
   onToggleMode,
   onOpenCommandPalette,
+  theme,
+  onToggleTheme,
 }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("about");
@@ -136,7 +141,7 @@ const Navbar = ({
                     {item.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute left-3 right-3 -bottom-0.5 h-[1.5px] bg-[var(--color-accent)] transition-opacity duration-200 ${
+                      className={`absolute left-3 right-3 -bottom-0.5 h-[1.5px] bg-[var(--color-accent-text)] transition-opacity duration-200 ${
                         isActive ? "opacity-100" : "opacity-0"
                       }`}
                     />
@@ -146,8 +151,22 @@ const Navbar = ({
             </nav>
           )}
 
-          {/* Right Actions: Command Palette + Terminal Shortcut + Mobile Trigger */}
+          {/* Right Actions: Theme Toggle + Command Palette + Terminal Shortcut + Mobile Trigger */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center sm:px-2.5 sm:py-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+            >
+              {theme === "dark" ? (
+                <Sun size={14} strokeWidth={1.75} />
+              ) : (
+                <Moon size={14} strokeWidth={1.75} />
+              )}
+            </button>
+
             {onOpenCommandPalette && (
               <button
                 type="button"
@@ -166,7 +185,7 @@ const Navbar = ({
               aria-label={isTerminalMode ? "Switch to portfolio view" : "Open interactive terminal"}
               className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] border text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
                 isTerminalMode
-                  ? "border-[var(--color-accent)] bg-[var(--color-surface-elevated)] text-[var(--color-accent)]"
+                  ? "border-[var(--color-accent)] bg-[var(--color-surface-elevated)] text-[var(--color-accent-text)]"
                   : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)]"
               }`}
             >
@@ -208,6 +227,8 @@ const Navbar = ({
         activeSection={activeSection}
         isTerminalMode={isTerminalMode}
         onToggleMode={onToggleMode}
+        theme={theme}
+        onToggleTheme={onToggleTheme}
         onNavigate={handleNavigate}
       />
     </>

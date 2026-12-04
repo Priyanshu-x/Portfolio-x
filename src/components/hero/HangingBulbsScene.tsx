@@ -187,15 +187,20 @@ const HangingBulbsScene = ({
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 40);
 
+    let isDarkTheme = document.documentElement.classList.contains("dark");
+
     // Restrained studio lighting (3 lights total for performance)
-    const ambientLight = new THREE.AmbientLight(0xfff9eb, 0.95);
+    const ambientLight = new THREE.AmbientLight(
+      isDarkTheme ? 0xf4efe2 : 0xfff9eb,
+      isDarkTheme ? 1.15 : 0.95
+    );
     scene.add(ambientLight);
 
     const rimLight = new THREE.DirectionalLight(0xfff9eb, 1.35);
     rimLight.position.set(-4, 6, 5);
     scene.add(rimLight);
 
-    const accentFill = new THREE.PointLight(0x9fb2ac, 1.6, 18, 1.5);
+    const accentFill = new THREE.PointLight(0x9fb2ac, isDarkTheme ? 1.85 : 1.6, 18, 1.5);
     accentFill.position.set(3.2, 0.5, 3.5);
     scene.add(accentFill);
 
@@ -219,7 +224,7 @@ const HangingBulbsScene = ({
     const hitGeo = new THREE.SphereGeometry(0.75, 10, 10);
 
     const socketMat = new THREE.MeshStandardMaterial({
-      color: 0x2a0a10,
+      color: isDarkTheme ? 0x12100d : 0x2a0a10,
       metalness: 0.65,
       roughness: 0.36,
     });
@@ -229,7 +234,7 @@ const HangingBulbsScene = ({
       roughness: 0.32,
     });
     const cableMat = new THREE.MeshStandardMaterial({
-      color: 0x4d242b,
+      color: isDarkTheme ? 0x352c24 : 0x4d242b,
       metalness: 0.35,
       roughness: 0.65,
     });
@@ -257,10 +262,10 @@ const HangingBulbsScene = ({
       particleGeo = new THREE.BufferGeometry();
       particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       particleMat = new THREE.PointsMaterial({
-        color: 0x5d0d18,
+        color: isDarkTheme ? 0x9fb2ac : 0x5d0d18,
         size: 0.032,
         transparent: true,
-        opacity: 0.24,
+        opacity: isDarkTheme ? 0.2 : 0.24,
         depthWrite: false,
       });
       particlesMesh = new THREE.Points(particleGeo, particleMat);
@@ -287,8 +292,8 @@ const HangingBulbsScene = ({
       collar.position.y = -0.14;
 
       const glassMat = new THREE.MeshPhongMaterial({
-        color: new THREE.Color("#9FB2AC"),
-        emissive: new THREE.Color(spec.color),
+        color: new THREE.Color(isDarkTheme ? "#B8C7C1" : "#9FB2AC"),
+        emissive: new THREE.Color(isDarkTheme ? "#8FA69F" : spec.color),
         emissiveIntensity: 0.05,
         specular: new THREE.Color("#FFF9EB"),
         shininess: 95,
@@ -312,7 +317,7 @@ const HangingBulbsScene = ({
 
       const haloMat = new THREE.SpriteMaterial({
         map: haloTex,
-        color: new THREE.Color(spec.color),
+        color: new THREE.Color(isDarkTheme ? "#9FB2AC" : spec.color),
         transparent: true,
         opacity: 0.14,
         blending: THREE.NormalBlending,
@@ -531,14 +536,44 @@ const HangingBulbsScene = ({
 
         // Illumination curve
         const lit = entranceProgress * (1 + rt.hoverAmount * 0.55);
-        rt.glassMat.emissiveIntensity = 0.04 + 0.08 * lit;
-        rt.glassMat.opacity = 0.24 + 0.14 * entranceProgress + 0.08 * rt.hoverAmount;
+        rt.glassMat.emissiveIntensity = (isDarkTheme ? 0.09 : 0.04) + 0.08 * lit;
+        rt.glassMat.opacity =
+          (isDarkTheme ? 0.34 : 0.24) +
+          0.14 * entranceProgress +
+          (isDarkTheme ? 0.09 : 0.08) * rt.hoverAmount;
         rt.emblemMat.opacity = 0.35 + 0.65 * entranceProgress;
-        rt.haloMat.opacity = (0.13 + 0.14 * rt.hoverAmount) * entranceProgress;
+        rt.haloMat.opacity =
+          ((isDarkTheme ? 0.11 : 0.13) + 0.14 * rt.hoverAmount) * entranceProgress;
       });
 
       renderer.render(scene, camera);
     };
+
+    const syncThemeMaterials = () => {
+      isDarkTheme = document.documentElement.classList.contains("dark");
+      ambientLight.color.setHex(isDarkTheme ? 0xf4efe2 : 0xfff9eb);
+      ambientLight.intensity = isDarkTheme ? 1.15 : 0.95;
+      accentFill.intensity = isDarkTheme ? 1.85 : 1.6;
+      socketMat.color.setHex(isDarkTheme ? 0x12100d : 0x2a0a10);
+      cableMat.color.setHex(isDarkTheme ? 0x352c24 : 0x4d242b);
+      if (particleMat) {
+        particleMat.color.setHex(isDarkTheme ? 0x9fb2ac : 0x5d0d18);
+        particleMat.opacity = isDarkTheme ? 0.2 : 0.24;
+      }
+      runtimes.forEach((rt) => {
+        rt.glassMat.color.set(isDarkTheme ? "#B8C7C1" : "#9FB2AC");
+        rt.glassMat.emissive.set(isDarkTheme ? "#8FA69F" : rt.spec.color);
+        rt.haloMat.color.set(isDarkTheme ? "#9FB2AC" : rt.spec.color);
+      });
+    };
+
+    const themeObserver = new MutationObserver(() => {
+      syncThemeMaterials();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const handleResize = () => {
       const isMob = (container.clientWidth || window.innerWidth) < 768;
@@ -557,6 +592,7 @@ const HangingBulbsScene = ({
       disposed = true;
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
       renderer.domElement.removeEventListener("pointermove", handlePointerMove);
       renderer.domElement.removeEventListener("pointerleave", handlePointerLeave);

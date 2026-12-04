@@ -54,7 +54,7 @@ const SkillsSection = () => {
                 <div className="h-full group rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 flex flex-col gap-5 hover:border-[var(--color-border-hover)] transition-colors">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="font-mono text-[11px] text-[var(--color-accent)]">
+                      <span className="font-mono text-[11px] text-[var(--color-accent-text)]">
                         {num}
                       </span>
                       <Icon

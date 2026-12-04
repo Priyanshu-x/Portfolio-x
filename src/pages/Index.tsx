@@ -6,8 +6,10 @@ import NormalMode from "@/components/portfolio/NormalMode";
 import TerminalMode from "@/components/portfolio/TerminalMode";
 import ResumeModal from "@/components/portfolio/ResumeModal";
 import CursorAmbientLight from "@/motion/CursorAmbientLight";
+import { usePortfolioTheme } from "@/hooks/usePortfolioTheme";
 
 const Index = () => {
+  const { theme, toggleTheme } = usePortfolioTheme();
   const [isTerminalMode, setIsTerminalMode] = useState(() => {
     return localStorage.getItem("portfolioMode") === "terminal";
   });
@@ -67,9 +69,11 @@ const Index = () => {
         isTerminalMode={isTerminalMode}
         onToggleMode={toggleMode}
         onOpenCommandPalette={() => setCommandOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       {isTerminalMode ? (
-        <TerminalMode />
+        <TerminalMode onToggleTheme={toggleTheme} />
       ) : (
         <NormalMode
           onOpenTerminal={() => {
@@ -85,6 +89,8 @@ const Index = () => {
         onOpenResume={() => setShowResumeModal(true)}
         onToggleTerminal={toggleMode}
         isTerminalMode={isTerminalMode}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       <ResumeModal
         isOpen={showResumeModal}

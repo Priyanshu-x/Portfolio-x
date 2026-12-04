@@ -12,7 +12,7 @@ const NotFound = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[var(--color-bg)] text-[var(--color-text)] px-6">
       <div className="max-w-md w-full border border-[var(--color-border)] bg-[var(--color-surface)] rounded-[var(--radius-card)] p-8">
-        <p className="font-mono text-xs text-[var(--color-accent)] mb-3">ERR_404</p>
+        <p className="font-mono text-xs text-[var(--color-accent-text)] mb-3">ERR_404</p>
         <h1 className="font-display text-4xl font-semibold tracking-tight mb-3">
           Page not found
         </h1>

@@ -16,7 +16,7 @@ const WfaOverviewVisual = () => {
       {/* Central Release Card */}
       <div className="my-auto py-4 flex flex-col gap-4">
         <div className="flex items-start gap-3.5">
-          <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-accent)]">
+          <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] flex items-center justify-center text-[var(--color-accent-text)]">
             <FileSearch size={18} strokeWidth={1.75} />
           </div>
           <div>

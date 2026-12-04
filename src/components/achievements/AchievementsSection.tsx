@@ -35,7 +35,7 @@ const AchievementsSection = () => {
                 <Award
                   size={15}
                   strokeWidth={1.5}
-                  className="text-[var(--color-accent)] shrink-0"
+                  className="text-[var(--color-accent-text)] shrink-0"
                 />
                 <span className="font-display text-base font-semibold text-[var(--color-text)]">
                   {item.recognition}

@@ -66,7 +66,7 @@ const ContactSection = () => {
           <TextReveal className="col-span-4 md:col-span-4 lg:col-span-5 flex flex-col gap-6">
             <div>
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="font-mono text-xs text-[var(--color-accent)]">
+                <span className="font-mono text-xs text-[var(--color-accent-text)]">
                   07
                 </span>
                 <span
@@ -90,13 +90,13 @@ const ContactSection = () => {
             <dl className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] mt-2">
               <div className="py-3.5 flex items-center justify-between gap-4">
                 <dt className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)] inline-flex items-center gap-2">
-                  <Mail size={14} className="text-[var(--color-accent)]" />
+                  <Mail size={14} className="text-[var(--color-accent-text)]" />
                   <span>Email</span>
                 </dt>
                 <dd>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors inline-flex items-center gap-1"
+                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent-text)] transition-colors inline-flex items-center gap-1"
                   >
                     <span>{profile.email}</span>
                     <ArrowUpRight size={13} />
@@ -113,7 +113,7 @@ const ContactSection = () => {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors inline-flex items-center gap-1"
+                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent-text)] transition-colors inline-flex items-center gap-1"
                   >
                     <span>github.com/priyanshu-x</span>
                     <ArrowUpRight size={13} />
@@ -130,7 +130,7 @@ const ContactSection = () => {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors inline-flex items-center gap-1"
+                    className="font-mono text-xs sm:text-sm text-[var(--color-text)] hover:text-[var(--color-accent-text)] transition-colors inline-flex items-center gap-1"
                   >
                     <span>linkedin.com/in/priyanshu-x</span>
                     <ArrowUpRight size={13} />
@@ -215,7 +215,7 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={formStatus === "loading"}
-                  className="inline-flex h-11 items-center gap-2 px-5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-bg)] text-sm font-semibold hover:bg-[var(--color-accent-hover)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  className="inline-flex h-11 items-center gap-2 px-5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] text-sm font-semibold hover:bg-[var(--color-accent-hover)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   {formStatus === "loading" ? (
                     <>

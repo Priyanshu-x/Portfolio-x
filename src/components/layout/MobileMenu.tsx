@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { X, Terminal, LayoutGrid, ArrowUpRight } from "lucide-react";
+import { X, Terminal, LayoutGrid, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import { profile } from "@/data/portfolio";
 import { NAV_ITEMS } from "./navigation";
 
@@ -9,6 +10,8 @@ interface MobileMenuProps {
   activeSection: string;
   isTerminalMode: boolean;
   onToggleMode: () => void;
+  theme: PortfolioTheme;
+  onToggleTheme: () => void;
   onNavigate: (href: string) => void;
 }
 
@@ -18,6 +21,8 @@ const MobileMenu = ({
   activeSection,
   isTerminalMode,
   onToggleMode,
+  theme,
+  onToggleTheme,
   onNavigate,
 }: MobileMenuProps) => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +61,7 @@ const MobileMenu = ({
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
         <span className="font-display text-sm font-semibold tracking-tight text-[var(--color-text)]">
-          PK<span className="text-[var(--color-accent)]">.</span>
+          PK<span className="text-[var(--color-accent-text)]">.</span>
         </span>
         <button
           ref={closeButtonRef}
@@ -100,7 +105,7 @@ const MobileMenu = ({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]"
+                      className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
                     />
                   )}
                 </a>
@@ -111,7 +116,21 @@ const MobileMenu = ({
       </nav>
 
       {/* Bottom Controls & Links */}
-      <div className="border-t border-[var(--color-border)] pt-5 flex flex-col gap-4">
+      <div className="border-t border-[var(--color-border)] pt-5 flex flex-col gap-3">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="w-full inline-flex items-center justify-between px-4 py-3 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-sm font-mono text-[var(--color-text)] hover:border-[var(--color-border-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        >
+          <span className="inline-flex items-center gap-2.5">
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            <span>{theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
+          </span>
+          <span className="text-xs text-[var(--color-text-muted)]">
+            {theme === "dark" ? "Light" : "Dark"}
+          </span>
+        </button>
+
         <button
           type="button"
           onClick={() => {

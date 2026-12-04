@@ -19,7 +19,7 @@ const HeroContent = ({ onOpenResume, reducedMotion }: HeroContentProps) => {
       >
         <span
           aria-hidden="true"
-          className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]"
+          className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent-text)]"
         />
         <span className="font-mono text-xs tracking-wider uppercase text-[var(--color-text-secondary)]">
           Code. Cloud. Security.
@@ -56,7 +56,7 @@ const HeroContent = ({ onOpenResume, reducedMotion }: HeroContentProps) => {
         style={!reducedMotion ? { animationDelay: "540ms" } : undefined}
       >
         <span className="inline-flex items-center gap-1.5 text-[var(--color-text-secondary)]">
-          <MapPin size={13} className="text-[var(--color-accent)]" />
+          <MapPin size={13} className="text-[var(--color-accent-text)]" />
           <span>{profile.location}</span>
         </span>
 

@@ -5,8 +5,11 @@ import {
   Download,
   FolderGit2,
   Mail,
+  Moon,
+  Sun,
   Terminal,
 } from "lucide-react";
+import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import {
   CommandDialog,
   CommandEmpty,
@@ -27,6 +30,8 @@ interface CommandPaletteProps {
   onOpenResume: () => void;
   onToggleTerminal: () => void;
   isTerminalMode: boolean;
+  theme: PortfolioTheme;
+  onToggleTheme: () => void;
 }
 
 const CommandPalette = ({
@@ -36,6 +41,8 @@ const CommandPalette = ({
   onOpenResume,
   onToggleTerminal,
   isTerminalMode,
+  theme,
+  onToggleTheme,
 }: CommandPaletteProps) => {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -82,7 +89,7 @@ const CommandPalette = ({
                 }
                 className="data-[selected=true]:bg-[var(--color-surface-elevated)] data-[selected=true]:text-[var(--color-text)] cursor-pointer"
               >
-                <Compass size={15} className="mr-2.5 text-[var(--color-accent)]" />
+                <Compass size={15} className="mr-2.5 text-[var(--color-accent-text)]" />
                 <span>{item.label}</span>
                 <CommandShortcut className="font-mono text-[10px]">
                   {item.index}
@@ -129,10 +136,28 @@ const CommandPalette = ({
               onSelect={() => runAndClose(onOpenResume)}
               className="data-[selected=true]:bg-[var(--color-surface-elevated)] data-[selected=true]:text-[var(--color-text)] cursor-pointer"
             >
-              <Download size={15} className="mr-2.5 text-[var(--color-accent)]" />
+              <Download size={15} className="mr-2.5 text-[var(--color-accent-text)]" />
               <span>Download Resume</span>
               <CommandShortcut className="font-mono text-[10px]">
                 PDF
+              </CommandShortcut>
+            </CommandItem>
+
+            <CommandItem
+              value="toggle theme light dark mode appearance"
+              onSelect={() => runAndClose(onToggleTheme)}
+              className="data-[selected=true]:bg-[var(--color-surface-elevated)] data-[selected=true]:text-[var(--color-text)] cursor-pointer"
+            >
+              {theme === "dark" ? (
+                <Sun size={15} className="mr-2.5 text-[var(--color-accent-text)]" />
+              ) : (
+                <Moon size={15} className="mr-2.5 text-[var(--color-accent-text)]" />
+              )}
+              <span>
+                {theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              </span>
+              <CommandShortcut className="font-mono text-[10px]">
+                Theme
               </CommandShortcut>
             </CommandItem>
 

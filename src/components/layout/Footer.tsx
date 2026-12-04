@@ -94,7 +94,7 @@ const Footer = ({ onOpenTerminal }: FooterProps) => {
                   <button
                     type="button"
                     onClick={onOpenTerminal}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] hover:text-[var(--color-accent-text)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
                   >
                     <Terminal size={13} />
                     <span>Launch Terminal Mode</span>

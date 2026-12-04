@@ -75,7 +75,7 @@ const ProjectsSection = () => {
                       </div>
                       <div className="md:col-span-8 flex flex-col gap-4">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono text-xs text-[var(--color-accent)]">
+                          <span className="font-mono text-xs text-[var(--color-accent-text)]">
                             {project.number} / {project.category}
                           </span>
                           <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
@@ -104,7 +104,7 @@ const ProjectsSection = () => {
                               href={project.github}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors"
+                              className="inline-flex items-center gap-2 font-mono text-xs text-[var(--color-text)] hover:text-[var(--color-accent-text)] transition-colors"
                             >
                               <FolderGit2 size={14} />
                               <span>View Repository</span>
@@ -119,7 +119,7 @@ const ProjectsSection = () => {
                     <>
                       <div className="flex flex-col gap-4">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="font-mono text-xs text-[var(--color-accent)]">
+                          <span className="font-mono text-xs text-[var(--color-accent-text)]">
                             {project.number} / {project.category}
                           </span>
                           <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
@@ -165,7 +165,7 @@ const ProjectsSection = () => {
                               href={project.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text)] hover:text-[var(--color-accent-text)] transition-colors"
                             >
                               <span>Live Demo</span>
                               <ArrowUpRight size={13} />

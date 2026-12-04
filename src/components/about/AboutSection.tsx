@@ -29,7 +29,7 @@ const AboutSection = ({ onOpenResume }: AboutSectionProps) => {
           {/* Left Asymmetric Column — Title */}
           <TextReveal className="col-span-4 md:col-span-3 lg:col-span-5">
             <div className="flex items-center gap-2.5 mb-3">
-              <span className="font-mono text-xs text-[var(--color-accent)]">01</span>
+              <span className="font-mono text-xs text-[var(--color-accent-text)]">01</span>
               <span className="h-px w-6 bg-[var(--color-border)]" aria-hidden="true" />
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
                 Profile
@@ -75,7 +75,7 @@ const AboutSection = ({ onOpenResume }: AboutSectionProps) => {
                 onClick={onOpenResume}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
-                <Download size={15} className="text-[var(--color-accent)]" />
+                <Download size={15} className="text-[var(--color-accent-text)]" />
                 <span>Download Resume</span>
               </button>
 

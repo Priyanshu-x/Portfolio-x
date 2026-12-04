@@ -23,7 +23,7 @@ const ExperienceSection = () => {
               {/* Left Period & Metadata Column */}
               <div className="col-span-4 md:col-span-3 lg:col-span-4 flex flex-col gap-2">
                 <div className="flex items-center gap-2 font-mono text-xs text-[var(--color-text-muted)]">
-                  <span className="text-[var(--color-accent)]">
+                  <span className="text-[var(--color-accent-text)]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span>/</span>
@@ -54,7 +54,7 @@ const ExperienceSection = () => {
                       key={resp}
                       className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2.5 leading-relaxed"
                     >
-                      <span className="font-mono text-xs text-[var(--color-accent)] mt-0.5">
+                      <span className="font-mono text-xs text-[var(--color-accent-text)] mt-0.5">
                         $
                       </span>
                       <span>{resp}</span>

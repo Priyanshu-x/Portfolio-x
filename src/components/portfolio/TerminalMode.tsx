@@ -19,7 +19,11 @@ interface TerminalLine {
   content: string;
 }
 
-const TerminalMode = () => {
+interface TerminalModeProps {
+  onToggleTheme?: () => void;
+}
+
+const TerminalMode = ({ onToggleTheme }: TerminalModeProps) => {
   const [lines, setLines] = useState<TerminalLine[]>([]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -75,7 +79,11 @@ const TerminalMode = () => {
     }
 
     if (trimmed === "theme") {
-      document.documentElement.classList.toggle("dark");
+      if (onToggleTheme) {
+        onToggleTheme();
+      } else {
+        document.documentElement.classList.toggle("dark");
+      }
       setLines((prev) => [
         ...prev,
         { type: "output", content: "Theme toggled." },

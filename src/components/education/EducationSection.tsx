@@ -20,7 +20,7 @@ const EducationSection = () => {
           {/* Education Block (Left 6 Cols) */}
           <Reveal className="col-span-4 md:col-span-4 lg:col-span-6 flex flex-col gap-5">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-              <GraduationCap size={15} className="text-[var(--color-accent)]" />
+              <GraduationCap size={15} className="text-[var(--color-accent-text)]" />
               <span>Academic Degree</span>
             </div>
 
@@ -31,7 +31,7 @@ const EducationSection = () => {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                   <span className="text-[var(--color-text-muted)]">{edu.period}</span>
-                  <span className="px-2.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-accent)]">
+                  <span className="px-2.5 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-accent-text)]">
                     {edu.performance}
                   </span>
                 </div>
@@ -53,7 +53,7 @@ const EducationSection = () => {
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent)] shrink-0"
+                        className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent-text)] shrink-0"
                       />
                       <span>{h}</span>
                     </li>
@@ -66,7 +66,7 @@ const EducationSection = () => {
           {/* Certifications & Lab Practice Block (Right 6 Cols) */}
           <Reveal delayMs={90} className="col-span-4 md:col-span-4 lg:col-span-6 flex flex-col gap-5">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-text-muted)]">
-              <ShieldCheck size={15} className="text-[var(--color-accent)]" />
+              <ShieldCheck size={15} className="text-[var(--color-accent-text)]" />
               <span>Certifications & Security Labs</span>
             </div>
 
@@ -91,7 +91,7 @@ const EducationSection = () => {
                         href={cert.verificationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 shrink-0 font-mono text-xs text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
+                        className="inline-flex items-center gap-1 shrink-0 font-mono text-xs text-[var(--color-accent-text)] hover:text-[var(--color-text)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
                       >
                         <span>Profile</span>
                         <ArrowUpRight size={13} />

@@ -18,7 +18,7 @@ const HeroActions = ({ onOpenResume }: HeroActionsProps) => {
       <a
         href="#projects"
         onClick={handleScrollToProjects}
-        className="group inline-flex h-11 items-center gap-2.5 px-5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-bg)] text-sm font-semibold tracking-tight hover:bg-[var(--color-accent-hover)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
+        className="group inline-flex h-11 items-center gap-2.5 px-5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] text-sm font-semibold tracking-tight hover:bg-[var(--color-accent-hover)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)]"
       >
         <span>Explore Projects</span>
         <ArrowDownRight
@@ -31,7 +31,7 @@ const HeroActions = ({ onOpenResume }: HeroActionsProps) => {
       <button
         type="button"
         onClick={onOpenResume}
-        className="inline-flex h-11 items-center gap-2.5 px-5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)]/90 text-[var(--color-text)] text-sm font-medium tracking-tight hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-elevated)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        className="inline-flex h-11 items-center gap-2.5 px-5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] text-sm font-medium tracking-tight hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-elevated)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
       >
         <span>Download Resume</span>
         <Download size={15} strokeWidth={1.75} className="text-[var(--color-text-secondary)]" />

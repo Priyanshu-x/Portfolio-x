@@ -8,7 +8,7 @@ const BlackBoxDiagram = () => {
         <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
           Architecture Illustration · Endpoint Telemetry Pipeline
         </span>
-        <span className="font-mono text-[10px] px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)]">
+        <span className="font-mono text-[10px] px-2 py-0.5 rounded border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent-text)]">
           Fernet AES-128
         </span>
       </div>
@@ -32,16 +32,16 @@ const BlackBoxDiagram = () => {
         </div>
 
         {/* Stage 2: Encrypted Transport & Flask Core */}
-        <div className="rounded-[var(--radius-control)] border border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-bg)] p-4 flex flex-col justify-between gap-3">
+        <div className="rounded-[var(--radius-control)] border border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] p-4 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
-            <Lock size={16} className="text-[var(--color-bg)]" />
-            <span className="font-mono text-[10px] text-[var(--color-bg)]/80">02</span>
+            <Lock size={16} className="text-[var(--color-accent-contrast)]" />
+            <span className="font-mono text-[10px] text-[var(--color-accent-contrast)] opacity-80">02</span>
           </div>
           <div>
-            <p className="font-display text-sm font-semibold text-[var(--color-bg)]">
+            <p className="font-display text-sm font-semibold text-[var(--color-accent-contrast)]">
               Flask Telemetry API
             </p>
-            <p className="font-mono text-[11px] text-[var(--color-bg)]/85 mt-1 leading-relaxed">
+            <p className="font-mono text-[11px] text-[var(--color-accent-contrast)] opacity-85 mt-1 leading-relaxed">
               Fernet-encrypted ingestion & automated assessment checks
             </p>
           </div>

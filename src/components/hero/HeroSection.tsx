@@ -103,7 +103,7 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
               Suspended Stack
             </span>
             {activeBulb && (
-              <span className="font-mono text-[11px] text-[var(--color-accent)]">
+              <span className="font-mono text-[11px] text-[var(--color-accent-text)]">
                 {activeBulb.label}
               </span>
             )}

@@ -15,6 +15,8 @@
 
     --color-accent: #5D0D18;
     --color-accent-hover: #7A1422;
+    --color-accent-contrast: #FFF9EB;
+    --color-accent-text: #5D0D18;
 
     --color-border: #9FB2AC;
     --color-border-hover: #5D0D18;
@@ -106,25 +108,67 @@
   }
 
   .dark {
-    --background: 42 100% 96%;
-    --foreground: 349 62% 10%;
-    --card: 48 36% 92%;
-    --card-foreground: 349 62% 10%;
-    --popover: 147 14% 90%;
-    --popover-foreground: 349 62% 10%;
-    --primary: 352 75% 21%;
+    /* Dark Mode: Warm Espresso Canvas · Vanilla Custard Ink · Misty Sage · Bloodstone */
+    --color-bg: #171510;
+    --color-surface: #211E18;
+    --color-surface-elevated: #2B2821;
+
+    --color-text: #F4EFE2;
+    --color-text-secondary: #CFC8B8;
+    --color-text-muted: #9FB2AC;
+
+    --color-accent: #7E1725;
+    --color-accent-hover: #961E2F;
+    --color-accent-contrast: #FFF9EB;
+    --color-accent-text: #D8727E;
+
+    --color-border: #38352D;
+    --color-border-hover: #9FB2AC;
+
+    --color-success: #58B899;
+    --color-danger: #E06C75;
+
+    /* RGB & Atmospheric Helpers */
+    --color-bg-rgb: 23, 21, 16;
+    --color-surface-rgb: 33, 30, 24;
+    --color-accent-rgb: 126, 23, 37;
+    --color-sage-rgb: 159, 178, 172;
+    --color-grid-line: #9FB2AC;
+    --color-hero-glow: rgba(159, 178, 172, 0.16);
+
+    /* Semantic HSL mappings for Tailwind & shadcn/ui compatibility */
+    --background: 42 18% 8%;        /* #171510 */
+    --foreground: 43 44% 92%;       /* #F4EFE2 */
+
+    --card: 40 16% 11%;             /* #211E18 */
+    --card-foreground: 43 44% 92%;
+
+    --popover: 42 14% 15%;          /* #2B2821 */
+    --popover-foreground: 43 44% 92%;
+
+    --primary: 352 69% 29%;         /* #7E1725 */
     --primary-foreground: 42 100% 96%;
-    --secondary: 161 12% 66%;
-    --secondary-foreground: 349 62% 10%;
-    --muted: 147 14% 90%;
-    --muted-foreground: 161 10% 38%;
-    --accent: 352 75% 21%;
+
+    --secondary: 161 12% 66%;       /* #9FB2AC */
+    --secondary-foreground: 42 18% 8%;
+
+    --muted: 42 14% 15%;
+    --muted-foreground: 161 12% 66%;
+
+    --accent: 352 69% 29%;          /* #7E1725 */
     --accent-foreground: 42 100% 96%;
-    --destructive: 353 71% 36%;
+
+    --destructive: 355 65% 65%;
     --destructive-foreground: 42 100% 96%;
-    --border: 161 12% 66%;
-    --input: 161 12% 66%;
-    --ring: 352 75% 21%;
+
+    --border: 43 11% 20%;           /* #38352D */
+    --input: 43 11% 20%;
+    --ring: 161 12% 66%;
+
+    --terminal-bg: 42 18% 7%;
+    --terminal-fg: 43 44% 92%;
+    --terminal-accent: 161 12% 66%;
+    --terminal-dim: 42 12% 55%;
   }
 
   html {

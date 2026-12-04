@@ -63,7 +63,7 @@ const WavyGridBackground = () => {
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         preserveAspectRatio="xMidYMid slice"
-        className="w-full h-full opacity-[0.11]"
+        className="w-full h-full opacity-[0.11] dark:opacity-[0.075]"
       >
         <g fill="none" stroke="var(--color-grid-line)" strokeWidth="1">
           {horizontalPaths.map((d, idx) => (

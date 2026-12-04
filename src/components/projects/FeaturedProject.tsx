@@ -38,7 +38,7 @@ const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) =>
       {/* Top Meta Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3 font-mono text-xs">
-          <span className="text-[var(--color-accent)]">PROJECT {project.number}</span>
+          <span className="text-[var(--color-accent-text)]">PROJECT {project.number}</span>
           <span className="text-[var(--color-border-hover)]">/</span>
           <span className="uppercase tracking-wider text-[var(--color-text-muted)]">
             {project.category}
@@ -101,7 +101,7 @@ const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) =>
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent)] shrink-0"
+                    className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent-text)] shrink-0"
                   />
                   <span>{item}</span>
                 </li>
@@ -133,7 +133,7 @@ const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) =>
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/link inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-bg)] text-xs font-semibold hover:bg-[var(--color-accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                className="group/link inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] text-xs font-semibold hover:bg-[var(--color-accent-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
               >
                 <span>Live Demo</span>
                 <ArrowUpRight

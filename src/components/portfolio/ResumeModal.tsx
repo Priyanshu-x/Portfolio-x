@@ -55,7 +55,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
         </button>
 
         <div className="mb-6 pr-8">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent)]">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-accent-text)]">
             Curriculum Vitae
           </span>
           <h3
@@ -77,7 +77,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
             className="group flex items-center justify-between gap-4 p-4 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] hover:border-[var(--color-accent)]/60 hover:bg-[var(--color-surface-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent)] flex items-center justify-center">
+              <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-accent-text)] flex items-center justify-center">
                 <Shield size={18} strokeWidth={1.75} />
               </div>
               <div className="min-w-0">
@@ -91,7 +91,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
             </div>
             <Download
               size={16}
-              className="shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors"
+              className="shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent-text)] transition-colors"
             />
           </a>
 
@@ -102,7 +102,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
             className="group flex items-center justify-between gap-4 p-4 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] hover:border-[var(--color-accent)]/60 hover:bg-[var(--color-surface-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] group-hover:text-[var(--color-accent)] flex items-center justify-center transition-colors">
+              <div className="h-10 w-10 shrink-0 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] group-hover:text-[var(--color-accent-text)] flex items-center justify-center transition-colors">
                 <Code2 size={18} strokeWidth={1.75} />
               </div>
               <div className="min-w-0">
@@ -116,7 +116,7 @@ const ResumeModal = ({ isOpen, onClose }: ResumeModalProps) => {
             </div>
             <Download
               size={16}
-              className="shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent)] transition-colors"
+              className="shrink-0 text-[var(--color-text-muted)] group-hover:text-[var(--color-accent-text)] transition-colors"
             />
           </a>
         </div>
