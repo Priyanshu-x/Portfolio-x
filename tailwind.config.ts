@@ -7,17 +7,36 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "1.25rem",
+        sm: "2rem",
+        lg: "3rem",
+        xl: "4rem",
+      },
       screens: {
-        "2xl": "1400px",
+        "2xl": "1200px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Space Mono', 'monospace'],
+        display: ["Manrope", "system-ui", "sans-serif"],
+        sans: ["Manrope", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
+        editorial: {
+          bg: "var(--color-bg)",
+          surface: "var(--color-surface)",
+          elevated: "var(--color-surface-elevated)",
+          text: "var(--color-text)",
+          secondary: "var(--color-text-secondary)",
+          muted: "var(--color-text-muted)",
+          accent: "var(--color-accent)",
+          "accent-hover": "var(--color-accent-hover)",
+          border: "var(--color-border)",
+          "border-hover": "var(--color-border-hover)",
+          success: "var(--color-success)",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

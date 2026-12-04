@@ -181,15 +181,15 @@ const TerminalMode = () => {
       )}
 
       <div
-        className="w-full max-w-4xl h-[80vh] rounded-2xl neu-flat bg-terminal-bg overflow-hidden flex flex-col animate-boot-flicker relative scanline"
+        className="w-full max-w-4xl h-[80vh] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-terminal-bg overflow-hidden flex flex-col animate-boot-flicker relative shadow-2xl"
         onClick={handleContainerClick}
       >
         {/* Title bar */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b border-terminal-dim/30">
-          <div className="w-3 h-3 rounded-full bg-destructive/80" />
-          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-          <div className="w-3 h-3 rounded-full bg-terminal-fg/80" />
-          <span className="ml-3 text-xs font-mono text-terminal-dim">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-terminal-dim/30 bg-terminal-bg">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#E05D5D]/90" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#D9A441]/90" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#49C995]/90" />
+          <span className="ml-3 text-xs font-mono text-terminal-accent">
             priyanshu@portfolio — bash
           </span>
         </div>
@@ -208,8 +208,8 @@ const TerminalMode = () => {
                   : line.type === "boot"
                   ? "text-terminal-accent"
                   : line.type === "error"
-                  ? "text-destructive"
-                  : "text-terminal-fg/80"
+                  ? "text-[#F28B94]"
+                  : "text-terminal-fg/90"
               }`}
             >
               {line.content}

@@ -1,110 +1,81 @@
-# Priyanshu Kushwaha - Dual-Mode Portfolio
-TODO: Document your project here
-A neumorphic portfolio website for a BCA student specializing in **Cloud Computing & Cybersecurity**. The site ships with two switchable experiences:
-1. **Normal Mode** - A soft, monochromatic neumorphic UI showcasing About, Skills, Projects, Education, and Contact.
-2. **Terminal Mode** - A fully interactive CLI with boot sequence, command history, tab autocomplete, scanline overlay, and Matrix easter egg.
+# Priyanshu Kushwaha — Portfolio
 
-Live preview: <https://priyanshu-x.verce.app>
+Personal engineering portfolio for **Priyanshu Kushwaha** — Full-Stack Developer, Cloud Infrastructure Builder, and Cybersecurity Student.
+
+Built with React, TypeScript, Vite, Tailwind CSS, and Three.js under a **Radical Dark Editorial** design system, featuring an interactive 3D hanging technology bulbs installation, engineering case studies, a `Ctrl/Cmd + K` command palette, and an optional interactive terminal mode.
+
+Live URL: <https://priyanshu-x.vercel.app>
+
 ---
-## ✨ Features
-### Design
-- Neumorphic UI with dual (light + dark) soft shadows
-- Monochromatic gray palette built on `#e0e0e0` with teal accents
-- Soft "pressed" effect on buttons and inputs
-- Smooth morph animation when switching modes
-- Responsive layout (mobile → desktop)
-### Terminal Mode
-- Animated boot sequence
-- Command history navigation (`↑` / `↓`)
-- `Tab` autocomplete
-- Scanline overlay + blinking caret + CRT flicker
-- Matrix rain easter egg
-- Persisted mode preference via `localStorage`
-### Keyboard Shortcuts
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl` + `` ` `` | Toggle terminal / GUI |
-| `Esc` | Exit terminal |
-| `↑` / `↓` | Navigate command history |
-| `Tab` | Autocomplete command |
-### Available Terminal Commands
-`help`, `about`, `skills`, `projects`, `education`, `contact`, `certs`,
-`whoami`, `pwd`, `date`, `uname`, `ls projects`, `cat about.txt`,
-`ascii`, `matrix`, `theme`, `clear`, `sudo reveal --secret`
+
+## Features
+
+- **3D Hanging Technology Bulbs Hero:** Interactive Three.js WebGL glass-bulb sculpture with controlled lighting, subtle pointer parallax, click/tap stack inspection, `IntersectionObserver` off-screen pause, `prefers-reduced-motion` support, and SVG fallback.
+- **Featured Engineering Case Studies:** Alternating editorial spreads showcasing **BlackBox** (architecture diagram), **WhatsApp Forensic Analyzer** (verified GitHub release record), **Kaizen**, **File-Board**, **Chattr**, and **FocusLock**.
+- **Complete Information Architecture:** Sticky scroll-aware navigation (`PK`), scroll progress bar, mobile menu drawer, About, Selected Work, Technical Capabilities (`01`–`08`), Experience, Achievements, Education & Certifications, Formspree Contact form, and Editorial Footer.
+- **Dual-Track Resume Modal:** Role selector for **Cybersecurity & Cloud** (`Resume Cyber.pdf`) and **Full-Stack Engineering** (`Resume FSD.pdf`).
+- **Command Palette (`Ctrl + K` / `Cmd + K`):** Instant navigation across sections, project links, resume downloads, and mode switching powered by `cmdk`.
+- **Interactive Terminal Mode (`Ctrl + `` ` ``):** Optional CLI experience with boot sequence, `Tab` autocomplete, command history (`↑` / `↓`), `matrix`, `resume`, `achievements`, and portfolio inspection commands.
+
 ---
-## 🛠 Tech Stack
-- **React 18** + **TypeScript 5**
-- **Vite 5** (SWC)
-- **Tailwind CSS v3** with semantic HSL design tokens
-- **shadcn/ui** primitives
-- **lucide-react** icons
-- **React Router** for routing
-- **TanStack Query** for data fetching
+
+## Tech Stack
+
+- **Framework:** React 18 + TypeScript 5 + Vite 5 (SWC)
+- **3D Graphics:** Three.js (vanilla WebGL with full disposal)
+- **Styling & Typography:** Tailwind CSS v3 + CSS Custom Properties (`Manrope` + `JetBrains Mono`)
+- **UI & Command Palette:** Radix UI primitives, `cmdk`, `lucide-react`
+- **Motion:** Centralized `IntersectionObserver` + CSS transition tokens (`src/motion/`)
+- **Testing:** Vitest + Testing Library + Playwright
+
 ---
-## 📁 Project Structure
-```
+
+## Project Structure
+
+```text
 src/
 ├── components/
-│   ├── portfolio/
-│   │   ├── Navbar.tsx           # Mode toggle + nav
-│   │   ├── NormalMode.tsx       # GUI layout wrapper
-│   │   ├── TerminalMode.tsx     # Interactive CLI
-│   │   ├── AboutSection.tsx
-│   │   ├── SkillsSection.tsx
-│   │   ├── ProjectsSection.tsx
-│   │   ├── EducationSection.tsx
-│   │   └── ContactSection.tsx
-│   └── ui/                      # shadcn primitives
+│   ├── layout/         # Navbar, MobileMenu, Footer, ScrollProgress, CommandPalette
+│   ├── hero/           # HeroSection, HangingBulbsScene, HangingBulbsFallback, HeroContent, HeroActions
+│   ├── about/          # AboutSection
+│   ├── projects/       # ProjectsSection, FeaturedProject, BlackBoxDiagram, WfaOverviewVisual
+│   ├── skills/         # SkillsSection
+│   ├── experience/     # ExperienceSection
+│   ├── achievements/   # AchievementsSection
+│   ├── education/      # EducationSection
+│   ├── contact/        # ContactSection
+│   ├── portfolio/      # NormalMode, TerminalMode, ResumeModal
+│   └── ui/             # SectionHeading + shadcn/ui primitives
 ├── data/
-│   └── portfolio.ts             # All profile / skills / projects data
-├── pages/
-│   ├── Index.tsx                # Mode-switching entrypoint
-│   └── NotFound.tsx
-├── index.css                    # Neumorphic tokens + animations
+│   └── portfolio.ts    # Centralized content, case studies, skills, experience, achievements
+├── motion/             # motionConfig, Reveal, TextReveal, CursorAmbientLight, hooks
+├── pages/              # Index, NotFound
+├── index.css           # Design tokens & responsive editorial layout utilities
 └── main.tsx
 ```
+
 ---
-## 🚀 Getting Started
-### Prerequisites
-- Node.js 18+ (or [Bun](https://bun.sh))
-### Install & Run
+
+## Local Development
+
 ```bash
-# install dependencies
-npm install        # or: bun install
-# start dev server
-npm run dev        # or: bun run dev
-# build for production
+# Install dependencies
+npm install
+
+# Configure Formspree endpoint in .env (see .env.example)
+# VITE_FORMSPREE_ID=your_formspree_id
+
+# Run dev server (http://localhost:8080)
+npm run dev
+
+# Run tests, typecheck, and production build
+npm test
+npx tsc --noEmit
 npm run build
-# preview production build
-npm run preview
 ```
-The dev server starts on <http://localhost:8080>
+
 ---
-## ✏️ Customizing Content
-All portfolio content lives in a single file: **`src/data/portfolio.ts`**.
-Update the exported objects to personalize the site:
-- `profile` - name, title, tagline, bio, email, social links
-- `education` - degrees, institutions, highlights
-- `skills` - `cloud`, `security`, `programming` (with proficiency %)
-- `projects` - title, description, tech stack, status
-- `certifications` - list of certs
-- `terminalCommands` - output for each CLI command
-No other files need to change for content updates.
----
-## 🎨 Design Tokens
-All colors are defined as HSL CSS variables in `src/index.css` and exposed
-through `tailwind.config.ts`. Use semantic classes (`bg-background`,
-`text-foreground`, `text-primary`, `neu-flat`, `neu-pressed`, `neu-button`,
-`text-terminal-fg`, etc.) - never hard-coded color values.
-Key utility classes:
-- `.neu-flat` - extruded surface
-- `.neu-pressed` - inset/pressed surface
-- `.neu-button` - interactive press effect
-- `.scanline` - CRT scanline overlay
-- `.terminal-glow` - phosphor glow on terminal text
----
-## 📦 Deployment
-This project is deployed via **Vercel**. 
----
-## 📄 License
-© 2025 Priyanshu Kushwaha. Built with React + TypeScript.
+
+## License
+
+© 2026 Priyanshu Kushwaha. Built with React, TypeScript & Three.js.
