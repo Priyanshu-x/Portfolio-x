@@ -7,7 +7,7 @@ export interface BulbSpec {
   color: string;
   /** Desktop artistic cluster coordinates in scene space (right-stage weighted) */
   desktopPos: { x: number; cableLength: number; z: number; scale: number };
-  /** Mobile compact arc coordinates */
+  /** Mobile compact sculptural cluster coordinates */
   mobilePos?: { x: number; cableLength: number; z: number; scale: number };
   phase: number;
   swaySpeed: number;

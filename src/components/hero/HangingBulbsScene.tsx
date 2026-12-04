@@ -267,9 +267,7 @@ const HangingBulbsScene = ({
       scene.add(particlesMesh);
     }
 
-    const activeSpecs = isMobileInit
-      ? HERO_BULBS.filter((b) => Boolean(b.mobilePos))
-      : HERO_BULBS;
+    const activeSpecs = HERO_BULBS;
 
     const bulbGroup = new THREE.Group();
     scene.add(bulbGroup);
