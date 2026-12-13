@@ -1,9 +1,10 @@
 import { useEffect, useState, useCallback } from "react";
-import { Terminal, LayoutGrid, Menu, Command as CommandIcon, Sun, Moon } from "lucide-react";
+import { Menu, Command as CommandIcon, Sun, Moon } from "lucide-react";
 import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { NAV_ITEMS } from "./navigation";
 import MobileMenu from "./MobileMenu";
+import SoftBodyTerminalButton from "./SoftBodyTerminalButton";
 
 interface NavbarProps {
   isTerminalMode: boolean;
@@ -178,31 +179,10 @@ const Navbar = ({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={onToggleMode}
-              aria-label={isTerminalMode ? "Switch to portfolio view" : "Open interactive terminal"}
-              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] border text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                isTerminalMode
-                  ? "border-[var(--color-accent)] bg-[var(--color-surface-elevated)] text-[var(--color-accent-text)]"
-                  : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)]"
-              }`}
-            >
-              {isTerminalMode ? (
-                <>
-                  <LayoutGrid size={14} strokeWidth={1.75} />
-                  <span>Portfolio</span>
-                </>
-              ) : (
-                <>
-                  <Terminal size={14} strokeWidth={1.75} />
-                  <span>Terminal</span>
-                  <kbd className="hidden lg:inline-block ml-1 px-1.5 py-0.5 text-[10px] rounded bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
-                    ^`
-                  </kbd>
-                </>
-              )}
-            </button>
+            <SoftBodyTerminalButton
+              isTerminalMode={isTerminalMode}
+              onToggleMode={onToggleMode}
+            />
 
             {!isTerminalMode && (
               <button
