@@ -42,15 +42,6 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
             setSelectedBulb((prev) => (prev?.id === bulb.id ? null : bulb))
           }
         />
-        {/* Smooth mobile bottom fade so upper 3D bulbs blend cleanly behind typography */}
-        <div
-          aria-hidden="true"
-          className="md:hidden absolute inset-x-0 bottom-0 h-24 pointer-events-none z-20"
-          style={{
-            background:
-              "linear-gradient(to top, var(--color-bg) 12%, rgba(var(--color-bg-rgb), 0.85) 55%, transparent 100%)",
-          }}
-        />
       </div>
 
       {/* Layer 3 — Editorial Typography & Actions */}
