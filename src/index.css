@@ -194,6 +194,16 @@
     overflow-x: hidden;
   }
 
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
   section[id],
   div[id] {
     scroll-margin-top: 5.5rem;
