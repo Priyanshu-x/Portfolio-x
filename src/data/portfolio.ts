@@ -338,7 +338,7 @@ export const terminalCommands: Record<string, string> = {
   resume       - Resume download paths
   clear        - Clear terminal
   matrix       - Trigger matrix animation
-  ascii        - Show PK ASCII mark
+  ascii        - Show brand emblem ASCII mark
   ls projects  - List projects Unix-style
   cat about.txt - Display full biography
   whoami       - Who am I?
@@ -422,12 +422,10 @@ Use the "Download Resume" button in Portfolio view for one-click download.`,
   "cat about.txt": profile.bio,
 
   ascii: `
-   ██████╗ ██╗  ██╗
-   ██╔══██╗██║ ██╔╝
-   ██████╔╝█████╔╝ 
-   ██╔═══╝ ██╔═██╗ 
-   ██║     ██║  ██╗
-   ╚═╝     ╚═╝  ╚═╝
+   ┌──────────╮  ✦
+   │   ▐▌ ▐▌  │
+   │ ░░░░░░░░ │
+   ╰──────────╯
    Priyanshu Kushwaha
    Code · Cloud · Security`,
 };

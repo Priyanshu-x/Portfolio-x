@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight, Terminal } from "lucide-react";
 import { profile } from "@/data/portfolio";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { NAV_ITEMS } from "./navigation";
 
 interface FooterProps {
@@ -17,10 +18,8 @@ const Footer = ({ onOpenTerminal }: FooterProps) => {
         <div className="editorial-grid items-start gap-y-10">
           {/* Identity Column */}
           <div className="col-span-4 md:col-span-4 lg:col-span-5 flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] font-display text-xs font-semibold text-[var(--color-text)]">
-                PK
-              </span>
+            <div className="group flex items-center gap-3 w-fit">
+              <BrandLogo size={34} />
               <span className="font-display text-sm font-medium text-[var(--color-text)]">
                 {profile.name}
               </span>

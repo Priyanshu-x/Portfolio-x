@@ -31,6 +31,7 @@
     --color-sage-rgb: 159, 178, 172;
     --color-grid-line: #5D0D18;
     --color-hero-glow: rgba(159, 178, 172, 0.34);
+    --color-logo-wave: #9FB2AC;
 
     /* Font families */
     --font-display: "Manrope", system-ui, -apple-system, sans-serif;
@@ -135,6 +136,7 @@
     --color-sage-rgb: 159, 178, 172;
     --color-grid-line: #9FB2AC;
     --color-hero-glow: rgba(159, 178, 172, 0.16);
+    --color-logo-wave: #3C4F49;
 
     /* Semantic HSL mappings for Tailwind & shadcn/ui compatibility */
     --background: 42 18% 8%;        /* #171510 */

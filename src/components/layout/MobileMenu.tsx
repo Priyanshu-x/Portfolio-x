@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { X, Terminal, LayoutGrid, ArrowUpRight, Sun, Moon } from "lucide-react";
 import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import { profile } from "@/data/portfolio";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { NAV_ITEMS } from "./navigation";
 
 interface MobileMenuProps {
@@ -60,9 +61,12 @@ const MobileMenu = ({
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
-        <span className="font-display text-sm font-semibold tracking-tight text-[var(--color-text)]">
-          PK<span className="text-[var(--color-accent-text)]">.</span>
-        </span>
+        <div className="inline-flex items-center gap-2.5">
+          <BrandLogo size={30} />
+          <span className="font-display text-sm font-semibold tracking-tight text-[var(--color-text)]">
+            {profile.name}
+          </span>
+        </div>
         <button
           ref={closeButtonRef}
           type="button"

@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { Terminal, LayoutGrid, Menu, Command as CommandIcon, Sun, Moon } from "lucide-react";
 import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { NAV_ITEMS } from "./navigation";
 import MobileMenu from "./MobileMenu";
 
@@ -91,7 +92,7 @@ const Navbar = ({
         }
       >
         <div className="editorial-container flex items-center justify-between gap-4">
-          {/* PK Monogram */}
+          {/* Brand Mark */}
           <a
             href="#top"
             onClick={(e) => {
@@ -105,9 +106,7 @@ const Navbar = ({
             aria-label="Priyanshu Kushwaha — Back to top"
             className="group inline-flex items-center gap-3 rounded-[var(--radius-control)] py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] font-display text-xs font-semibold tracking-tight text-[var(--color-text)] group-hover:border-[var(--color-border-hover)] transition-colors">
-              PK
-            </span>
+            <BrandLogo size={34} />
             <span className="hidden lg:flex flex-col leading-none">
               <span className="font-display text-[13px] font-medium text-[var(--color-text)]">
                 Priyanshu Kushwaha
