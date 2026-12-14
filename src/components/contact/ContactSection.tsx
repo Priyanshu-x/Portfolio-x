@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -11,9 +11,13 @@ import {
 import { profile } from "@/data/portfolio";
 import Reveal from "@/motion/Reveal";
 import TextReveal from "@/motion/TextReveal";
-import ThemedOnee, { type AnimationName } from "@/components/ui/ThemedOnee";
+import ThemedOnee, {
+  useClickBurstReaction,
+  type ThemedOneeAnimation,
+} from "@/components/ui/ThemedOnee";
 
 const ContactSection = () => {
+  const companionRef = useRef<HTMLButtonElement>(null);
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -21,28 +25,25 @@ const ContactSection = () => {
   const [focusedField, setFocusedField] = useState<"name" | "email" | "message" | null>(
     null
   );
-  const [playfulBurst, setPlayfulBurst] = useState(false);
 
-  useEffect(() => {
-    if (!playfulBurst) return;
-    const timer = window.setTimeout(() => setPlayfulBurst(false), 2600);
-    return () => window.clearTimeout(timer);
-  }, [playfulBurst]);
+  const clickBurst = useClickBurstReaction(companionRef, {
+    radius: 150,
+  });
 
-  const companionAnimation: AnimationName =
+  const companionAnimation: ThemedOneeAnimation =
     formStatus === "loading"
       ? "working"
       : formStatus === "success"
         ? "celebrate"
         : formStatus === "error"
-          ? "confused"
-          : playfulBurst
-            ? "playful"
+          ? "alert"
+          : clickBurst
+            ? clickBurst
             : focusedField === "message"
               ? "thinking"
               : focusedField === "name" || focusedField === "email"
                 ? "listening"
-                : "curious";
+                : "natural";
 
   const companionCaption =
     formStatus === "loading"
@@ -51,13 +52,15 @@ const ContactSection = () => {
         ? "Message delivered!"
         : formStatus === "error"
           ? "Something needs a look."
-          : playfulBurst
-            ? "Always ready to collaborate."
-            : focusedField === "message"
-              ? "Reading your note..."
-              : focusedField === "name" || focusedField === "email"
-                ? "Listening..."
-                : "Say hello or drop a project idea";
+          : clickBurst === "excited"
+            ? "Always excited to build something!"
+            : clickBurst === "happy"
+              ? "Always ready to collaborate."
+              : focusedField === "message"
+                ? "Reading your note..."
+                : focusedField === "name" || focusedField === "email"
+                  ? "Listening..."
+                  : "Say hello or drop a project idea";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -209,13 +212,13 @@ const ContactSection = () => {
                 </div>
 
                 <button
+                  ref={companionRef}
                   type="button"
-                  onClick={() => setPlayfulBurst(true)}
                   title="Interact with Onee companion"
                   aria-label="Interact with Onee companion"
                   className="shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 hover:border-[var(--color-border-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
-                  <ThemedOnee size={54} animation={companionAnimation} />
+                  <ThemedOnee size={54} animation={companionAnimation} followCursor={640} />
                 </button>
               </div>
 

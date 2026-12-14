@@ -1,6 +1,7 @@
 import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
+import ThemedOnee from "@/components/ui/ThemedOnee";
 
 const NotFound = () => {
   const location = useLocation();
@@ -12,6 +13,7 @@ const NotFound = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[var(--color-bg)] text-[var(--color-text)] px-6">
       <div className="max-w-md w-full border border-[var(--color-border)] bg-[var(--color-surface)] rounded-[var(--radius-card)] p-8">
+        <ThemedOnee size={82} animation="searching" className="mb-4" />
         <p className="font-mono text-xs text-[var(--color-accent-text)] mb-3">ERR_404</p>
         <h1 className="font-display text-4xl font-semibold tracking-tight mb-3">
           Page not found

@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Wind } from "lucide-react";
 import { HERO_BULBS, BulbSpec } from "./bulbData";
 import HangingBulbsScene from "./HangingBulbsScene";
 import HeroContent from "./HeroContent";
 import WavyGridBackground from "./WavyGridBackground";
 import { useReducedMotion } from "@/motion/useReducedMotion";
+import ThemedOnee, {
+  useClickBurstReaction,
+  type ThemedOneeAnimation,
+} from "@/components/ui/ThemedOnee";
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -12,18 +16,41 @@ interface HeroSectionProps {
 
 const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
   const reducedMotion = useReducedMotion();
+  const companionRef = useRef<HTMLDivElement>(null);
   const [hoveredBulb, setHoveredBulb] = useState<BulbSpec | null>(null);
   const [selectedBulb, setSelectedBulb] = useState<BulbSpec | null>(null);
   const [swingTrigger, setSwingRequest] = useState<{ id: string; seq: number } | null>(null);
+  const [windExcited, setWindExcited] = useState(false);
 
   const activeBulb = hoveredBulb ?? selectedBulb;
+  const clickBurst = useClickBurstReaction(companionRef, {
+    radius: 140,
+    disabled: reducedMotion,
+  });
+
+  useEffect(() => {
+    if (!windExcited) return;
+    const timer = window.setTimeout(() => setWindExcited(false), 2200);
+    return () => window.clearTimeout(timer);
+  }, [windExcited]);
 
   const handleSwingAll = () => {
+    setWindExcited(true);
     setSwingRequest((prev) => ({
       id: "__all__",
       seq: (prev?.seq ?? 0) + 1,
     }));
   };
+
+  const telemetryAnimation: ThemedOneeAnimation = windExcited
+    ? "excited"
+    : clickBurst
+      ? clickBurst
+      : activeBulb
+        ? ["kalilinux", "redhat", "linux"].includes(activeBulb.id)
+          ? "happy"
+          : "attentive"
+        : "natural";
 
   return (
     <section
@@ -128,11 +155,18 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
             </button>
 
             <div
-              className="pointer-events-auto rounded-[var(--radius-control)] border border-[var(--color-border)] backdrop-blur-sm px-3.5 py-2.5 max-w-xs"
+              ref={companionRef}
+              className="pointer-events-auto rounded-[var(--radius-control)] border border-[var(--color-border)] backdrop-blur-sm px-3 py-2 max-w-xs flex items-center gap-2.5"
               style={{ backgroundColor: "rgba(var(--color-surface-rgb), 0.9)" }}
             >
+              <ThemedOnee
+                size={28}
+                animation={telemetryAnimation}
+                followCursor={720}
+                playing={!reducedMotion}
+              />
               {activeBulb ? (
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-2 min-w-0">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 rounded-full shrink-0"
@@ -149,7 +183,9 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
                 </div>
               ) : (
                 <p className="font-mono text-[11px] text-[var(--color-text-muted)]">
-                  Hover or click a bulb to inspect stack
+                  {windExcited
+                    ? "Breeze across the stack!"
+                    : "Hover or click a bulb to inspect stack"}
                 </p>
               )}
             </div>

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Compass,
@@ -10,6 +10,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
+import ThemedOnee from "@/components/ui/ThemedOnee";
 import {
   CommandDialog,
   CommandEmpty,
@@ -44,6 +45,14 @@ const CommandPalette = ({
   theme,
   onToggleTheme,
 }: CommandPaletteProps) => {
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (!open) {
+      setSearchQuery("");
+    }
+  }, [open]);
+
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) {
@@ -64,12 +73,17 @@ const CommandPalette = ({
     <CommandDialog open={open} onOpenChange={onOpenChange}>
       <div className="bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text)]">
         <CommandInput
+          value={searchQuery}
+          onValueChange={setSearchQuery}
           placeholder="Jump to section, project, or action..."
           className="text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] font-sans"
         />
         <CommandList className="max-h-[360px]">
-          <CommandEmpty className="py-8 text-center text-xs font-mono text-[var(--color-text-muted)]">
-            No matching command found.
+          <CommandEmpty className="py-7 px-4 text-center text-xs font-mono text-[var(--color-text-muted)]">
+            <div className="flex flex-col items-center gap-2.5">
+              <ThemedOnee size={54} animation="confused" />
+              <span>No matching command found.</span>
+            </div>
           </CommandEmpty>
 
           <CommandGroup heading="Navigation">
@@ -227,6 +241,23 @@ const CommandPalette = ({
             </CommandItem>
           </CommandGroup>
         </CommandList>
+
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ThemedOnee
+              size={24}
+              animation={searchQuery.trim().length > 0 ? "searching" : "listening"}
+            />
+            <span className="font-mono text-[10px] text-[var(--color-text-muted)] truncate">
+              {searchQuery.trim().length > 0
+                ? `Searching for "${searchQuery.trim()}"...`
+                : "Listening for section, project, or action"}
+            </span>
+          </div>
+          <span className="font-mono text-[10px] text-[var(--color-text-muted)] shrink-0">
+            ESC to close
+          </span>
+        </div>
       </div>
     </CommandDialog>
   );
