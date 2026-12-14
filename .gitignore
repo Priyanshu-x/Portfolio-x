@@ -32,3 +32,6 @@ dist-ssr
 playwright-report/
 test-results/
 *.tmp
+
+# Design source exports
+avatar-studio-project.json
