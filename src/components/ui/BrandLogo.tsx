@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import ThemedOnee from "./ThemedOnee";
 
 interface BrandLogoProps {
   size?: number;
@@ -8,25 +9,15 @@ interface BrandLogoProps {
 
 const PROXIMITY_RADIUS = 180;
 const RESET_DELAY_MS = 1500;
-const MAX_EYE_OFFSET = 5;
 const MAX_TILT_DEG = 8;
-
-const EYE_SPRING = { type: "spring" as const, stiffness: 300, damping: 20 };
-
-const BODY_PATH =
-  "M 4.5 9.5 A 1.5 1.5 0 0 1 6 8 H 22.5 C 29.8 8 33.5 11.7 33.5 19 V 26 C 33.5 32.8 29.8 36.5 22.5 36.5 H 14.5 C 7.8 36.5 4.5 32.8 4.5 26 V 9.5 Z";
-
-const WAVE_PATH =
-  "M 3.5 24.8 Q 11.5 21.4 19 24.8 T 34.5 24.8 V 38 H 3.5 Z";
+const TILT_SPRING = { type: "spring" as const, stiffness: 300, damping: 20 };
 
 /**
- * Proximity-triggered eye-tracking brand mascot.
- * Rests as a half-filled Misty Sage liquid companion, wakes when the cursor
- * approaches within 180px, tracks the cursor with clamped gaze & tilt,
- * and closes back to rest 1.5s after the cursor leaves proximity.
+ * Portfolio brand mark powered by the themed procedural Onee avatar.
+ * Rests asleep outside 180px proximity, wakes with curious expressions and leans
+ * gently toward the cursor within 180px, then goes back to sleep after 1.5s away.
  */
-const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
-  const clipId = useId();
+const BrandLogo = ({ size = 38, className = "" }: BrandLogoProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const resetTimerRef = useRef<number | null>(null);
   const isAwakeRef = useRef(false);
@@ -34,13 +25,8 @@ const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
 
   const [isAwake, setIsAwake] = useState(false);
 
-  const rawEyeX = useMotionValue(0);
-  const rawEyeY = useMotionValue(0);
   const rawTilt = useMotionValue(0);
-
-  const eyeX = useSpring(rawEyeX, EYE_SPRING);
-  const eyeY = useSpring(rawEyeY, EYE_SPRING);
-  const tilt = useSpring(rawTilt, EYE_SPRING);
+  const tilt = useSpring(rawTilt, TILT_SPRING);
 
   const setAwakeState = (next: boolean) => {
     isAwakeRef.current = next;
@@ -59,8 +45,6 @@ const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
     resetTimerRef.current = window.setTimeout(() => {
       resetTimerRef.current = null;
       setAwakeState(false);
-      rawEyeX.set(0);
-      rawEyeY.set(0);
       rawTilt.set(0);
     }, RESET_DELAY_MS);
   };
@@ -87,13 +71,6 @@ const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
           setAwakeState(true);
         }
 
-        const angle = Math.atan2(dy, dx);
-        const reach = Math.min(1, distance / 64);
-        const offsetMag = reach * MAX_EYE_OFFSET;
-
-        rawEyeX.set(Math.cos(angle) * offsetMag);
-        rawEyeY.set(Math.sin(angle) * offsetMag);
-
         const tiltVal = Math.max(
           -MAX_TILT_DEG,
           Math.min(MAX_TILT_DEG, (dx / PROXIMITY_RADIUS) * MAX_TILT_DEG)
@@ -118,7 +95,7 @@ const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
       document.removeEventListener("mouseleave", handleMouseLeave);
       clearResetTimer();
     };
-  }, [shouldReduceMotion, rawEyeX, rawEyeY, rawTilt]);
+  }, [shouldReduceMotion, rawTilt]);
 
   const handleDirectHover = () => {
     if (shouldReduceMotion) return;
@@ -128,128 +105,24 @@ const BrandLogo = ({ size = 34, className = "" }: BrandLogoProps) => {
     }
   };
 
-  const visualActive = isAwake || Boolean(shouldReduceMotion);
+  const active = isAwake || Boolean(shouldReduceMotion);
 
   return (
     <motion.div
       ref={containerRef}
       data-brand-logo
-      data-state={visualActive ? "awake" : "resting"}
+      data-state={active ? "awake" : "resting"}
       onMouseEnter={handleDirectHover}
       style={shouldReduceMotion ? undefined : { rotate: tilt }}
-      animate={{ scale: isAwake ? 1.05 : 1 }}
-      transition={EYE_SPRING}
+      animate={{ scale: isAwake ? 1.08 : 1 }}
+      transition={TILT_SPRING}
       className={`relative inline-flex shrink-0 items-center justify-center select-none ${className}`}
     >
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="overflow-visible"
-      >
-        <defs>
-          <clipPath id={clipId}>
-            <path d={BODY_PATH} />
-          </clipPath>
-        </defs>
-
-        {/* Resting surface vessel + morphing active solid fill */}
-        <g clipPath={`url(#${clipId})`}>
-          <rect
-            x="4.5"
-            y="8"
-            width="29"
-            height="28.5"
-            fill="var(--color-surface)"
-          />
-
-          <motion.rect
-            x="4.5"
-            y="8"
-            width="29"
-            height="28.5"
-            fill="var(--color-text)"
-            initial={false}
-            animate={{ opacity: visualActive ? 1 : 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Misty Sage wavy liquid level */}
-          <motion.path
-            d={WAVE_PATH}
-            fill="var(--color-logo-wave)"
-            initial={false}
-            animate={{ y: visualActive ? 2.6 : 0 }}
-            transition={EYE_SPRING}
-          />
-        </g>
-
-        {/* Crisp chamfered frame outline */}
-        <path
-          d={BODY_PATH}
-          stroke="var(--color-text)"
-          strokeWidth="2"
-          fill="none"
-        />
-
-        {/* Twin pill eyes tracking cursor */}
-        <motion.g
-          style={shouldReduceMotion ? undefined : { x: eyeX, y: eyeY }}
-        >
-          <g transform="translate(15.6, 16.6)">
-            <motion.rect
-              x="-1.7"
-              y="-3.7"
-              width="3.4"
-              height="7.4"
-              rx="1.7"
-              fill={visualActive ? "var(--color-bg)" : "var(--color-text)"}
-              initial={false}
-              animate={
-                visualActive
-                  ? { scaleY: 1, scaleX: 1, opacity: 1 }
-                  : { scaleY: 0.18, scaleX: 1.05, opacity: 0.72 }
-              }
-              transition={EYE_SPRING}
-            />
-          </g>
-          <g transform="translate(22.8, 16.6)">
-            <motion.rect
-              x="-1.7"
-              y="-3.7"
-              width="3.4"
-              height="7.4"
-              rx="1.7"
-              fill={visualActive ? "var(--color-bg)" : "var(--color-text)"}
-              initial={false}
-              animate={
-                visualActive
-                  ? { scaleY: 1, scaleX: 1, opacity: 1 }
-                  : { scaleY: 0.18, scaleX: 1.05, opacity: 0.72 }
-              }
-              transition={EYE_SPRING}
-            />
-          </g>
-        </motion.g>
-
-        {/* Bloodstone 4-point spark anchored cleanly at top-right shoulder */}
-        <g transform="translate(33.6, 6.6)">
-          <motion.path
-            d="M 0 -5.1 Q 0.5 -0.5 5 0 Q 0.5 0.5 0 5.1 Q -0.5 0.5 -5 0 Q -0.5 -0.5 0 -5.1 Z"
-            fill="var(--color-accent-text)"
-            initial={false}
-            animate={
-              visualActive
-                ? { scale: 1.12, rotate: 45, opacity: 1 }
-                : { scale: 0.8, rotate: 0, opacity: 0.65 }
-            }
-            transition={EYE_SPRING}
-          />
-        </g>
-      </svg>
+      <ThemedOnee
+        size={size}
+        animation={active ? "curious" : "sleeping"}
+        playing={!shouldReduceMotion}
+      />
     </motion.div>
   );
 };

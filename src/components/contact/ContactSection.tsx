@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -11,12 +11,53 @@ import {
 import { profile } from "@/data/portfolio";
 import Reveal from "@/motion/Reveal";
 import TextReveal from "@/motion/TextReveal";
+import ThemedOnee, { type AnimationName } from "@/components/ui/ThemedOnee";
 
 const ContactSection = () => {
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [focusedField, setFocusedField] = useState<"name" | "email" | "message" | null>(
+    null
+  );
+  const [playfulBurst, setPlayfulBurst] = useState(false);
+
+  useEffect(() => {
+    if (!playfulBurst) return;
+    const timer = window.setTimeout(() => setPlayfulBurst(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [playfulBurst]);
+
+  const companionAnimation: AnimationName =
+    formStatus === "loading"
+      ? "working"
+      : formStatus === "success"
+        ? "celebrate"
+        : formStatus === "error"
+          ? "confused"
+          : playfulBurst
+            ? "playful"
+            : focusedField === "message"
+              ? "thinking"
+              : focusedField === "name" || focusedField === "email"
+                ? "listening"
+                : "curious";
+
+  const companionCaption =
+    formStatus === "loading"
+      ? "Delivering message..."
+      : formStatus === "success"
+        ? "Message delivered!"
+        : formStatus === "error"
+          ? "Something needs a look."
+          : playfulBurst
+            ? "Always ready to collaborate."
+            : focusedField === "message"
+              ? "Reading your note..."
+              : focusedField === "name" || focusedField === "email"
+                ? "Listening..."
+                : "Say hello or drop a project idea";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -156,6 +197,28 @@ const ContactSection = () => {
               onSubmit={handleSubmit}
               className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 flex flex-col gap-5"
             >
+              {/* Interactive Onee Companion Header */}
+              <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--color-border)]">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Direct Message
+                  </span>
+                  <p className="text-xs sm:text-sm font-mono text-[var(--color-text-secondary)] truncate mt-0.5">
+                    {companionCaption}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPlayfulBurst(true)}
+                  title="Interact with Onee companion"
+                  aria-label="Interact with Onee companion"
+                  className="shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 hover:border-[var(--color-border-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                >
+                  <ThemedOnee size={54} animation={companionAnimation} />
+                </button>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-2">
                   <label
@@ -171,6 +234,8 @@ const ContactSection = () => {
                     required
                     autoComplete="name"
                     placeholder="Your name"
+                    onFocus={() => setFocusedField("name")}
+                    onBlur={() => setFocusedField((prev) => (prev === "name" ? null : prev))}
                     className="h-11 px-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
@@ -189,6 +254,8 @@ const ContactSection = () => {
                     required
                     autoComplete="email"
                     placeholder="you@domain.com"
+                    onFocus={() => setFocusedField("email")}
+                    onBlur={() => setFocusedField((prev) => (prev === "email" ? null : prev))}
                     className="h-11 px-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
                   />
                 </div>
@@ -207,6 +274,8 @@ const ContactSection = () => {
                   required
                   rows={5}
                   placeholder="Share context about your project, team, or role..."
+                  onFocus={() => setFocusedField("message")}
+                  onBlur={() => setFocusedField((prev) => (prev === "message" ? null : prev))}
                   className="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y min-h-[120px]"
                 />
               </div>
