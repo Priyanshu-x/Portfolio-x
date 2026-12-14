@@ -6,6 +6,7 @@ import HangingBulbsFallback from "./HangingBulbsFallback";
 interface HangingBulbsSceneProps {
   reducedMotion: boolean;
   selectedId: string | null;
+  swingTrigger?: { id: string; seq: number } | null;
   onHoverBulb: (bulb: BulbSpec | null) => void;
   onSelectBulb: (bulb: BulbSpec) => void;
 }
@@ -136,6 +137,7 @@ function createEmblemTexture(
 const HangingBulbsScene = ({
   reducedMotion,
   selectedId,
+  swingTrigger,
   onHoverBulb,
   onSelectBulb,
 }: HangingBulbsSceneProps) => {
@@ -150,6 +152,14 @@ const HangingBulbsScene = ({
 
   const onSelectRef = useRef(onSelectBulb);
   onSelectRef.current = onSelectBulb;
+
+  const triggerSwingRef = useRef<((id: string) => void) | null>(null);
+
+  useEffect(() => {
+    if (swingTrigger?.id) {
+      triggerSwingRef.current?.(swingTrigger.id);
+    }
+  }, [swingTrigger]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -463,9 +473,40 @@ const HangingBulbsScene = ({
       updatePointerFromEvent(e.clientX, e.clientY);
       const hit = pickBulb();
       if (hit) {
-        hit.impulseVel += (hit.spec.phase % 2 > 1 ? -1 : 1) * 0.045;
+        hit.impulseVel += (hit.spec.phase % 2 > 1 ? -1 : 1) * 0.055;
         onSelectRef.current(hit.spec);
       }
+    };
+
+    let swingWaveTimers: number[] = [];
+
+    const clearSwingWave = () => {
+      swingWaveTimers.forEach((id) => window.clearTimeout(id));
+      swingWaveTimers = [];
+    };
+
+    triggerSwingRef.current = (bulbId: string) => {
+      if (reducedMotion) return;
+      clearSwingWave();
+
+      if (bulbId === "__all__") {
+        const ordered = [...runtimes].sort(
+          (a, b) => a.pivot.position.x - b.pivot.position.x
+        );
+        ordered.forEach((rt, idx) => {
+          const timerId = window.setTimeout(() => {
+            if (disposed) return;
+            rt.impulseVel = 0.072 + (idx % 3) * 0.006;
+          }, idx * 38);
+          swingWaveTimers.push(timerId);
+        });
+        return;
+      }
+
+      const target = runtimes.find((rt) => rt.spec.id === bulbId);
+      if (!target) return;
+      const dir = target.spec.phase % 2 > 1 ? -1 : 1;
+      target.impulseVel = dir * 0.078;
     };
 
     // Pause WebGL loop when scrolled off-screen or tab hidden
@@ -525,7 +566,7 @@ const HangingBulbsScene = ({
             Math.sin(t * rt.spec.swaySpeed + rt.spec.phase) *
             (isMobile ? 0.022 : 0.032);
           rt.impulseVel += -rt.impulseAngle * 0.038;
-          rt.impulseVel *= 0.962;
+          rt.impulseVel *= 0.972;
           rt.impulseAngle += rt.impulseVel;
 
           rt.pivot.rotation.z = sway + rt.impulseAngle;
@@ -590,6 +631,8 @@ const HangingBulbsScene = ({
 
     return () => {
       disposed = true;
+      clearSwingWave();
+      triggerSwingRef.current = null;
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
       themeObserver.disconnect();
