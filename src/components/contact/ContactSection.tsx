@@ -12,15 +12,13 @@ import {
 import { profile } from "@/data/portfolio";
 import Reveal from "@/motion/Reveal";
 import TextReveal from "@/motion/TextReveal";
-import ThemedOnee, {
-  useClickBurstReaction,
-  type ThemedOneeAnimation,
-} from "@/components/ui/ThemedOnee";
+import ThemedOnee, { type ThemedOneeAnimation } from "@/components/ui/ThemedOnee";
 
 const ContactSection = () => {
   const reducedMotion = useReducedMotion();
   const companionRef = useRef<HTMLButtonElement>(null);
   const typingTimerRef = useRef<number | null>(null);
+  const playfulTimerRef = useRef<number | null>(null);
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -33,18 +31,29 @@ const ContactSection = () => {
   const [messageValue, setMessageValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [hoverSend, setHoverSend] = useState(false);
-
-  const clickBurst = useClickBurstReaction(companionRef, {
-    radius: 150,
-  });
+  const [playfulBurst, setPlayfulBurst] = useState(false);
 
   useEffect(() => {
     return () => {
       if (typingTimerRef.current !== null) {
         window.clearTimeout(typingTimerRef.current);
       }
+      if (playfulTimerRef.current !== null) {
+        window.clearTimeout(playfulTimerRef.current);
+      }
     };
   }, []);
+
+  const triggerPlayfulTap = () => {
+    setPlayfulBurst(true);
+    if (playfulTimerRef.current !== null) {
+      window.clearTimeout(playfulTimerRef.current);
+    }
+    playfulTimerRef.current = window.setTimeout(() => {
+      playfulTimerRef.current = null;
+      setPlayfulBurst(false);
+    }, 2000);
+  };
 
   const markTyping = () => {
     setIsTyping(true);
@@ -62,8 +71,11 @@ const ContactSection = () => {
   const trimmedMessage = messageValue.trim();
   const firstName = trimmedName.split(/\s+/)[0] ?? "";
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+  const hasAnyInput =
+    trimmedName.length > 0 || trimmedEmail.length > 0 || trimmedMessage.length > 0;
   const isFormReady =
     trimmedName.length > 0 && isValidEmail && trimmedMessage.length > 0;
+  const showSendHype = hoverSend && isFormReady;
 
   const companionAnimation: ThemedOneeAnimation =
     formStatus === "loading"
@@ -72,10 +84,10 @@ const ContactSection = () => {
         ? "celebrate"
         : formStatus === "error"
           ? "alert"
-          : hoverSend
+          : showSendHype
             ? "hyped"
-            : clickBurst
-              ? clickBurst
+            : hoverSend && hasAnyInput
+              ? "curious"
               : focusedField === "name"
                 ? trimmedName.length > 0
                   ? "happy"
@@ -90,11 +102,13 @@ const ContactSection = () => {
                     ? isTyping && trimmedMessage.length > 0
                       ? "working"
                       : "thinking"
-                    : isFormReady
-                      ? "happy"
-                      : trimmedName.length > 0 || trimmedEmail.length > 0 || trimmedMessage.length > 0
-                        ? "curious"
-                        : "natural";
+                    : playfulBurst
+                      ? "playful"
+                      : isFormReady
+                        ? "happy"
+                        : hasAnyInput
+                          ? "curious"
+                          : "natural";
 
   const companionCaption =
     formStatus === "loading"
@@ -103,33 +117,31 @@ const ContactSection = () => {
         ? "Message delivered!"
         : formStatus === "error"
           ? "Something needs a look."
-          : hoverSend
-            ? firstName
-              ? `Ooh, a new message from ${firstName}?! Hit send!`
-              : "Ooh, a new message?! Can't wait!"
-            : clickBurst === "excited"
-              ? "Always excited to build something!"
-              : clickBurst === "happy"
-                ? "Always ready to collaborate."
-                : focusedField === "name"
-                  ? firstName
-                    ? `Nice to meet you, ${firstName}!`
-                    : "Listening for your name..."
-                  : focusedField === "email"
-                    ? isValidEmail
-                      ? "Looks like a great email!"
-                      : trimmedEmail.length > 0
-                        ? "Checking reply address..."
-                        : "Listening for your email..."
-                    : focusedField === "message"
-                      ? isTyping && trimmedMessage.length > 0
-                        ? "Taking notes..."
-                        : trimmedMessage.length > 0
-                          ? "Love where this is going..."
-                          : "Reading your note..."
+          : showSendHype
+            ? `Ooh, a new message from ${firstName}?! Hit send!`
+            : hoverSend && hasAnyInput
+              ? "Almost there — finish filling out the form!"
+              : focusedField === "name"
+                ? firstName
+                  ? `Nice to meet you, ${firstName}!`
+                  : "Listening for your name..."
+                : focusedField === "email"
+                  ? isValidEmail
+                    ? "Looks like a great email!"
+                    : trimmedEmail.length > 0
+                      ? "Checking reply address..."
+                      : "Listening for your email..."
+                  : focusedField === "message"
+                    ? isTyping && trimmedMessage.length > 0
+                      ? "Taking notes..."
+                      : trimmedMessage.length > 0
+                        ? "Love where this is going..."
+                        : "Reading your note..."
+                    : playfulBurst
+                      ? "Always ready to collaborate."
                       : isFormReady
                         ? "All filled out — ready to send!"
-                        : trimmedName.length > 0 || trimmedEmail.length > 0 || trimmedMessage.length > 0
+                        : hasAnyInput
                           ? "Finish the note whenever you're ready..."
                           : "Say hello or drop a project idea";
 
@@ -289,22 +301,23 @@ const ContactSection = () => {
                 <motion.button
                   ref={companionRef}
                   type="button"
+                  onClick={triggerPlayfulTap}
                   data-contact-companion
                   data-mood={companionAnimation}
                   title="Interact with Onee companion"
                   aria-label="Interact with Onee companion"
                   animate={
-                    hoverSend && !reducedMotion
+                    showSendHype && !reducedMotion
                       ? { scale: 1.14, y: [0, -5, 0, -3, 0], rotate: [0, -5, 5, -3, 0] }
-                      : { scale: hoverSend ? 1.06 : 1, y: 0, rotate: 0 }
+                      : { scale: showSendHype ? 1.06 : 1, y: 0, rotate: 0 }
                   }
                   transition={
-                    hoverSend && !reducedMotion
+                    showSendHype && !reducedMotion
                       ? { duration: 0.75, repeat: Infinity, ease: "easeInOut" }
                       : { type: "spring", stiffness: 300, damping: 20 }
                   }
                   className={`shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border bg-[var(--color-bg)] px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                    hoverSend
+                    showSendHype
                       ? "border-[var(--color-accent)] shadow-sm"
                       : "border-[var(--color-border)] hover:border-[var(--color-border-hover)]"
                   }`}
