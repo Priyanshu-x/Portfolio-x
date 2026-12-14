@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -17,7 +18,9 @@ import ThemedOnee, {
 } from "@/components/ui/ThemedOnee";
 
 const ContactSection = () => {
+  const reducedMotion = useReducedMotion();
   const companionRef = useRef<HTMLButtonElement>(null);
+  const typingTimerRef = useRef<number | null>(null);
   const [formStatus, setFormStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
@@ -25,10 +28,42 @@ const ContactSection = () => {
   const [focusedField, setFocusedField] = useState<"name" | "email" | "message" | null>(
     null
   );
+  const [nameValue, setNameValue] = useState("");
+  const [emailValue, setEmailValue] = useState("");
+  const [messageValue, setMessageValue] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [hoverSend, setHoverSend] = useState(false);
 
   const clickBurst = useClickBurstReaction(companionRef, {
     radius: 150,
   });
+
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current !== null) {
+        window.clearTimeout(typingTimerRef.current);
+      }
+    };
+  }, []);
+
+  const markTyping = () => {
+    setIsTyping(true);
+    if (typingTimerRef.current !== null) {
+      window.clearTimeout(typingTimerRef.current);
+    }
+    typingTimerRef.current = window.setTimeout(() => {
+      typingTimerRef.current = null;
+      setIsTyping(false);
+    }, 900);
+  };
+
+  const trimmedName = nameValue.trim();
+  const trimmedEmail = emailValue.trim();
+  const trimmedMessage = messageValue.trim();
+  const firstName = trimmedName.split(/\s+/)[0] ?? "";
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+  const isFormReady =
+    trimmedName.length > 0 && isValidEmail && trimmedMessage.length > 0;
 
   const companionAnimation: ThemedOneeAnimation =
     formStatus === "loading"
@@ -37,13 +72,29 @@ const ContactSection = () => {
         ? "celebrate"
         : formStatus === "error"
           ? "alert"
-          : clickBurst
-            ? clickBurst
-            : focusedField === "message"
-              ? "thinking"
-              : focusedField === "name" || focusedField === "email"
-                ? "listening"
-                : "natural";
+          : hoverSend
+            ? "hyped"
+            : clickBurst
+              ? clickBurst
+              : focusedField === "name"
+                ? trimmedName.length > 0
+                  ? "happy"
+                  : "listening"
+                : focusedField === "email"
+                  ? isValidEmail
+                    ? "proud"
+                    : trimmedEmail.length > 0
+                      ? "curious"
+                      : "listening"
+                  : focusedField === "message"
+                    ? isTyping && trimmedMessage.length > 0
+                      ? "working"
+                      : "thinking"
+                    : isFormReady
+                      ? "happy"
+                      : trimmedName.length > 0 || trimmedEmail.length > 0 || trimmedMessage.length > 0
+                        ? "curious"
+                        : "natural";
 
   const companionCaption =
     formStatus === "loading"
@@ -52,15 +103,35 @@ const ContactSection = () => {
         ? "Message delivered!"
         : formStatus === "error"
           ? "Something needs a look."
-          : clickBurst === "excited"
-            ? "Always excited to build something!"
-            : clickBurst === "happy"
-              ? "Always ready to collaborate."
-              : focusedField === "message"
-                ? "Reading your note..."
-                : focusedField === "name" || focusedField === "email"
-                  ? "Listening..."
-                  : "Say hello or drop a project idea";
+          : hoverSend
+            ? firstName
+              ? `Ooh, a new message from ${firstName}?! Hit send!`
+              : "Ooh, a new message?! Can't wait!"
+            : clickBurst === "excited"
+              ? "Always excited to build something!"
+              : clickBurst === "happy"
+                ? "Always ready to collaborate."
+                : focusedField === "name"
+                  ? firstName
+                    ? `Nice to meet you, ${firstName}!`
+                    : "Listening for your name..."
+                  : focusedField === "email"
+                    ? isValidEmail
+                      ? "Looks like a great email!"
+                      : trimmedEmail.length > 0
+                        ? "Checking reply address..."
+                        : "Listening for your email..."
+                    : focusedField === "message"
+                      ? isTyping && trimmedMessage.length > 0
+                        ? "Taking notes..."
+                        : trimmedMessage.length > 0
+                          ? "Love where this is going..."
+                          : "Reading your note..."
+                      : isFormReady
+                        ? "All filled out — ready to send!"
+                        : trimmedName.length > 0 || trimmedEmail.length > 0 || trimmedMessage.length > 0
+                          ? "Finish the note whenever you're ready..."
+                          : "Say hello or drop a project idea";
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -88,6 +159,10 @@ const ContactSection = () => {
 
       if (response.ok) {
         setFormStatus("success");
+        setHoverSend(false);
+        setNameValue("");
+        setEmailValue("");
+        setMessageValue("");
         form.reset();
         setTimeout(() => setFormStatus("idle"), 6000);
       } else {
@@ -211,15 +286,31 @@ const ContactSection = () => {
                   </p>
                 </div>
 
-                <button
+                <motion.button
                   ref={companionRef}
                   type="button"
+                  data-contact-companion
+                  data-mood={companionAnimation}
                   title="Interact with Onee companion"
                   aria-label="Interact with Onee companion"
-                  className="shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 hover:border-[var(--color-border-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+                  animate={
+                    hoverSend && !reducedMotion
+                      ? { scale: 1.14, y: [0, -5, 0, -3, 0], rotate: [0, -5, 5, -3, 0] }
+                      : { scale: hoverSend ? 1.06 : 1, y: 0, rotate: 0 }
+                  }
+                  transition={
+                    hoverSend && !reducedMotion
+                      ? { duration: 0.75, repeat: Infinity, ease: "easeInOut" }
+                      : { type: "spring", stiffness: 300, damping: 20 }
+                  }
+                  className={`shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border bg-[var(--color-bg)] px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                    hoverSend
+                      ? "border-[var(--color-accent)] shadow-sm"
+                      : "border-[var(--color-border)] hover:border-[var(--color-border-hover)]"
+                  }`}
                 >
                   <ThemedOnee size={54} animation={companionAnimation} />
-                </button>
+                </motion.button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -237,6 +328,11 @@ const ContactSection = () => {
                     required
                     autoComplete="name"
                     placeholder="Your name"
+                    value={nameValue}
+                    onChange={(e) => {
+                      setNameValue(e.target.value);
+                      markTyping();
+                    }}
                     onFocus={() => setFocusedField("name")}
                     onBlur={() => setFocusedField((prev) => (prev === "name" ? null : prev))}
                     className="h-11 px-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
@@ -257,6 +353,11 @@ const ContactSection = () => {
                     required
                     autoComplete="email"
                     placeholder="you@domain.com"
+                    value={emailValue}
+                    onChange={(e) => {
+                      setEmailValue(e.target.value);
+                      markTyping();
+                    }}
                     onFocus={() => setFocusedField("email")}
                     onBlur={() => setFocusedField((prev) => (prev === "email" ? null : prev))}
                     className="h-11 px-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors"
@@ -277,6 +378,11 @@ const ContactSection = () => {
                   required
                   rows={5}
                   placeholder="Share context about your project, team, or role..."
+                  value={messageValue}
+                  onChange={(e) => {
+                    setMessageValue(e.target.value);
+                    markTyping();
+                  }}
                   onFocus={() => setFocusedField("message")}
                   onBlur={() => setFocusedField((prev) => (prev === "message" ? null : prev))}
                   className="p-3.5 rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-accent)] transition-colors resize-y min-h-[120px]"
@@ -287,6 +393,10 @@ const ContactSection = () => {
                 <button
                   type="submit"
                   disabled={formStatus === "loading"}
+                  onMouseEnter={() => setHoverSend(true)}
+                  onMouseLeave={() => setHoverSend(false)}
+                  onFocus={() => setHoverSend(true)}
+                  onBlur={() => setHoverSend(false)}
                   className="inline-flex h-11 items-center gap-2 px-5 rounded-[var(--radius-control)] bg-[var(--color-accent)] text-[var(--color-accent-contrast)] text-sm font-semibold hover:bg-[var(--color-accent-hover)] transition-colors disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
                   {formStatus === "loading" ? (

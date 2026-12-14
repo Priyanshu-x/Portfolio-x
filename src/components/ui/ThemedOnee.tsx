@@ -20,7 +20,8 @@ export type ThemedOneeAnimation =
   | AnimationName
   | "alert"
   | "natural"
-  | "attentive";
+  | "attentive"
+  | "hyped";
 
 export type ClickBurstMood = "happy" | "excited" | null;
 
@@ -259,6 +260,25 @@ const buildThemedAvatarData = (
       eyeMotion: "none",
       bodyMotion: "none",
     },
+    // Overjoyed animated expressions when user hovers over Send Message
+    "expression-hyped-a": {
+      ...avatarData.expressions["expression-11"],
+      id: "expression-hyped-a",
+      eyeMotion: "microSaccades",
+      bodyMotion: "shake",
+    },
+    "expression-hyped-b": {
+      ...avatarData.expressions["expression-02"],
+      id: "expression-hyped-b",
+      eyeMotion: "microSaccades",
+      bodyMotion: "slowDrift",
+    },
+    "expression-hyped-c": {
+      ...avatarData.expressions["expression-20"],
+      id: "expression-hyped-c",
+      eyeMotion: "microSaccades",
+      bodyMotion: "shake",
+    },
     // Studio expression 25 adapted with Bloodstone palette + crisp cream eyes
     "expression-alert": {
       id: "expression-alert",
@@ -322,6 +342,38 @@ const buildThemedAvatarData = (
           holdMs: 3200,
           transitionMs: 280,
           transition: "snappy",
+        },
+      ],
+    },
+    hyped: {
+      name: "hyped",
+      description: "Overjoyed, extra-animated excited burst when ready to send a new message.",
+      playbackMode: "loop",
+      blink: {
+        enabled: true,
+        initialDelayMs: 900,
+        minIntervalMs: 1400,
+        maxIntervalMs: 2400,
+        durationMs: 180,
+      },
+      steps: [
+        {
+          expressionId: "expression-hyped-a",
+          holdMs: 380,
+          transitionMs: 220,
+          transition: "bounce",
+        },
+        {
+          expressionId: "expression-hyped-b",
+          holdMs: 420,
+          transitionMs: 220,
+          transition: "bounce",
+        },
+        {
+          expressionId: "expression-hyped-c",
+          holdMs: 380,
+          transitionMs: 220,
+          transition: "bounce",
         },
       ],
     },
