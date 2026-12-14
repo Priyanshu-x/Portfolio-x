@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import ThemedOnee, {
   computeCursorGaze,
+  useAmbientExpressionCycle,
   useClickBurstReaction,
   type AvatarGaze,
   type ThemedOneeAnimation,
@@ -9,6 +10,7 @@ import ThemedOnee, {
 
 interface BrandLogoProps {
   size?: number;
+  mode?: "navbar" | "footer";
   className?: string;
 }
 
@@ -16,36 +18,46 @@ const PROXIMITY_RADIUS = 180;
 const CLICK_PROXIMITY_RADIUS = 200;
 const RESET_DELAY_MS = 1500;
 const WAKING_DURATION_MS = 320;
-const AMBIENT_INTERVAL_MS = 8500;
-const AMBIENT_HOLD_MS = 2200;
+const NAVBAR_AMBIENT_INTERVAL_MS = 8500;
+const NAVBAR_AMBIENT_HOLD_MS = 2200;
+const FOOTER_AMBIENT_INTERVAL_MS = 5200;
+const FOOTER_AMBIENT_HOLD_MS = 2500;
 const MAX_TILT_DEG = 8;
 const TILT_SPRING = { type: "spring" as const, stiffness: 300, damping: 20 };
 
-const AMBIENT_PEEK_POOL: readonly ThemedOneeAnimation[] = [
+const NAVBAR_PEEK_POOL: readonly ThemedOneeAnimation[] = [
   "happy",
   "listening",
   "drowsy",
+];
+
+const FOOTER_PEEK_POOL: readonly ThemedOneeAnimation[] = [
+  "happy",
+  "curious",
+  "playful",
+  "listening",
+  "shy",
 ];
 
 type LifecycleMood = "natural" | "waking" | "attentive" | "drowsy";
 
 /**
  * Portfolio brand mark powered by the themed procedural Onee avatar.
- * Tracks cursor gaze and tilt smoothly within 180px, rests in a calm natural state
- * with occasional ambient expressions when unattended, and celebrates rapid clicks.
+ * In "navbar" mode: follows cursor gaze and tilt within 180px, rests naturally with
+ * subtle expressions, and celebrates clicks. In "footer" mode: minimal and cursor-free,
+ * cycling engaging expressions on a regular interval plus click reactions.
  */
-const BrandLogo = ({ size = 38, className = "" }: BrandLogoProps) => {
+const BrandLogo = ({ size = 38, mode = "navbar", className = "" }: BrandLogoProps) => {
+  const isNavbarMode = mode === "navbar";
   const containerRef = useRef<HTMLDivElement>(null);
   const wakeTimerRef = useRef<number | null>(null);
   const resetTimerRef = useRef<number | null>(null);
   const isAwakeRef = useRef(false);
   const moodRef = useRef<LifecycleMood>("natural");
-  const ambientIndexRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
 
   const [isAwake, setIsAwake] = useState(false);
   const [mood, setMoodState] = useState<LifecycleMood>("natural");
-  const [ambientPeek, setAmbientPeek] = useState<ThemedOneeAnimation | null>(null);
   const [gaze, setGaze] = useState<AvatarGaze | null>(null);
 
   const setMood = (next: LifecycleMood) => {
@@ -72,7 +84,6 @@ const BrandLogo = ({ size = 38, className = "" }: BrandLogoProps) => {
 
   const triggerWake = () => {
     clearResetTimer();
-    setAmbientPeek(null);
     if (!isAwakeRef.current) {
       isAwakeRef.current = true;
       setIsAwake(true);
@@ -107,16 +118,22 @@ const BrandLogo = ({ size = 38, className = "" }: BrandLogoProps) => {
     radius: CLICK_PROXIMITY_RADIUS,
     disabled: Boolean(shouldReduceMotion),
     onInteract: ({ gaze: clickGaze }) => {
-      triggerWake();
-      if (clickGaze) {
-        setGaze(clickGaze);
+      if (isNavbarMode) {
+        triggerWake();
+        if (clickGaze) {
+          setGaze(clickGaze);
+        }
       }
     },
   });
 
-  // Proximity wake-up & 3D cursor gaze tracking
+  // Proximity wake-up & 3D cursor gaze tracking (navbar logo only)
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || !isNavbarMode) {
+      setGaze(null);
+      rawTilt.set(0);
+      return;
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       const el = containerRef.current;
@@ -162,35 +179,21 @@ const BrandLogo = ({ size = 38, className = "" }: BrandLogoProps) => {
       clearWakeTimer();
       clearResetTimer();
     };
-  }, [shouldReduceMotion, rawTilt]);
+  }, [shouldReduceMotion, isNavbarMode, rawTilt]);
 
-  // Subtle occasional expressions while resting calmly in natural state
-  useEffect(() => {
-    if (shouldReduceMotion || isAwake || clickBurst !== null) {
-      setAmbientPeek(null);
-      return;
+  const ambientPeek = useAmbientExpressionCycle(
+    isNavbarMode ? NAVBAR_PEEK_POOL : FOOTER_PEEK_POOL,
+    {
+      intervalMs: isNavbarMode
+        ? NAVBAR_AMBIENT_INTERVAL_MS
+        : FOOTER_AMBIENT_INTERVAL_MS,
+      holdMs: isNavbarMode ? NAVBAR_AMBIENT_HOLD_MS : FOOTER_AMBIENT_HOLD_MS,
+      paused: Boolean(shouldReduceMotion) || isAwake || clickBurst !== null,
     }
-
-    let holdTimer: number | null = null;
-    const interval = window.setInterval(() => {
-      if (isAwakeRef.current) return;
-      const next =
-        AMBIENT_PEEK_POOL[ambientIndexRef.current % AMBIENT_PEEK_POOL.length];
-      ambientIndexRef.current += 1;
-      setAmbientPeek(next);
-      holdTimer = window.setTimeout(() => {
-        setAmbientPeek(null);
-      }, AMBIENT_HOLD_MS);
-    }, AMBIENT_INTERVAL_MS);
-
-    return () => {
-      window.clearInterval(interval);
-      if (holdTimer !== null) window.clearTimeout(holdTimer);
-    };
-  }, [shouldReduceMotion, isAwake, clickBurst]);
+  );
 
   const handleDirectHover = () => {
-    if (shouldReduceMotion) return;
+    if (shouldReduceMotion || !isNavbarMode) return;
     triggerWake();
   };
 

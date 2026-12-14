@@ -165,6 +165,46 @@ export function useClickBurstReaction(
   return burstMood;
 }
 
+/**
+ * Periodically surfaces an ambient expression from a pool while paused is false,
+ * returning cleanly to null after holdMs.
+ */
+export function useAmbientExpressionCycle(
+  pool: readonly ThemedOneeAnimation[],
+  options: { intervalMs?: number; holdMs?: number; paused?: boolean } = {}
+): ThemedOneeAnimation | null {
+  const { intervalMs = 6000, holdMs = 2300, paused = false } = options;
+  const [peek, setPeek] = useState<ThemedOneeAnimation | null>(null);
+  const indexRef = useRef(0);
+  const poolRef = useRef(pool);
+  poolRef.current = pool;
+
+  useEffect(() => {
+    if (paused || poolRef.current.length === 0) {
+      setPeek(null);
+      return;
+    }
+
+    let holdTimer: number | null = null;
+    const interval = window.setInterval(() => {
+      const items = poolRef.current;
+      const next = items[indexRef.current % items.length];
+      indexRef.current += 1;
+      setPeek(next);
+      holdTimer = window.setTimeout(() => {
+        setPeek(null);
+      }, holdMs);
+    }, intervalMs);
+
+    return () => {
+      window.clearInterval(interval);
+      if (holdTimer !== null) window.clearTimeout(holdTimer);
+    };
+  }, [intervalMs, holdMs, paused]);
+
+  return peek;
+}
+
 const buildThemedAvatarData = (
   body: string,
   eyes: string,

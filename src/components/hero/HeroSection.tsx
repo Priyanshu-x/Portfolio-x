@@ -6,9 +6,16 @@ import HeroContent from "./HeroContent";
 import WavyGridBackground from "./WavyGridBackground";
 import { useReducedMotion } from "@/motion/useReducedMotion";
 import ThemedOnee, {
+  useAmbientExpressionCycle,
   useClickBurstReaction,
   type ThemedOneeAnimation,
 } from "@/components/ui/ThemedOnee";
+
+const HERO_AMBIENT_POOL: readonly ThemedOneeAnimation[] = [
+  "curious",
+  "playful",
+  "happy",
+];
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -26,6 +33,11 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
   const clickBurst = useClickBurstReaction(companionRef, {
     radius: 140,
     disabled: reducedMotion,
+  });
+  const ambientPeek = useAmbientExpressionCycle(HERO_AMBIENT_POOL, {
+    intervalMs: 6800,
+    holdMs: 2200,
+    paused: reducedMotion || windExcited || clickBurst !== null || activeBulb !== null,
   });
 
   useEffect(() => {
@@ -48,9 +60,9 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
       ? clickBurst
       : activeBulb
         ? ["kalilinux", "redhat", "linux"].includes(activeBulb.id)
-          ? "happy"
-          : "attentive"
-        : "natural";
+          ? "proud"
+          : "curious"
+        : ambientPeek ?? "natural";
 
   return (
     <section
@@ -162,7 +174,6 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
               <ThemedOnee
                 size={28}
                 animation={telemetryAnimation}
-                followCursor={720}
                 playing={!reducedMotion}
               />
               {activeBulb ? (

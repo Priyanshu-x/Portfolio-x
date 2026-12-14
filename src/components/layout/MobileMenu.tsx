@@ -62,7 +62,7 @@ const MobileMenu = ({
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
         <div className="inline-flex items-center gap-2.5">
-          <BrandLogo size={30} />
+          <BrandLogo size={30} mode="footer" />
           <span className="font-display text-sm font-semibold tracking-tight text-[var(--color-text)]">
             {profile.name}
           </span>

@@ -19,7 +19,7 @@ const Footer = ({ onOpenTerminal }: FooterProps) => {
           {/* Identity Column */}
           <div className="col-span-4 md:col-span-4 lg:col-span-5 flex flex-col gap-3">
             <div className="group flex items-center gap-3 w-fit">
-              <BrandLogo size={34} />
+              <BrandLogo size={34} mode="footer" />
               <span className="font-display text-sm font-medium text-[var(--color-text)]">
                 {profile.name}
               </span>

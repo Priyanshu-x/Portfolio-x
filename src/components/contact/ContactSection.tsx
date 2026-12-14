@@ -218,7 +218,7 @@ const ContactSection = () => {
                   aria-label="Interact with Onee companion"
                   className="shrink-0 inline-flex items-center justify-center rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 hover:border-[var(--color-border-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
                 >
-                  <ThemedOnee size={54} animation={companionAnimation} followCursor={640} />
+                  <ThemedOnee size={54} animation={companionAnimation} />
                 </button>
               </div>
 
