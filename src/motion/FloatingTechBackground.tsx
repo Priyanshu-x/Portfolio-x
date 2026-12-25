@@ -5,7 +5,15 @@ interface FloatingTechBackgroundProps {
   disabled?: boolean;
 }
 
-type GlyphKind = "shield" | "lock" | "hex" | "cube" | "nodes" | "crosshair";
+type GlyphKind =
+  | "shield"
+  | "lock"
+  | "key"
+  | "target"
+  | "hex"
+  | "cube"
+  | "nodes"
+  | "crosshair";
 
 interface TokenSpec {
   kind: "text" | "glyph";
@@ -52,20 +60,26 @@ const TOKEN_CATALOG: readonly TokenSpec[] = [
   { kind: "text", label: "cat", size: 11.5 },
   { kind: "text", label: "ps", size: 11.5 },
 
-  // Code syntax
+  // Code & shell anchors
   { kind: "text", label: "</>", size: 12 },
-  { kind: "text", label: "{ }", size: 12 },
-  { kind: "text", label: "=>", size: 12 },
   { kind: "text", label: "::", size: 12 },
   { kind: "text", label: "$_", size: 12 },
 
-  // Security & network telemetry
+  // Cybersecurity, crypto & network telemetry
   { kind: "text", label: ":443", accent: true, size: 11 },
   { kind: "text", label: "AES", accent: true, size: 11 },
   { kind: "text", label: "SHA", size: 11 },
+  { kind: "text", label: "TLS", accent: true, size: 11 },
+  { kind: "text", label: "RSA", size: 11 },
+  { kind: "text", label: "CVE", accent: true, size: 11 },
   { kind: "text", label: "SYN", size: 11 },
+  { kind: "text", label: "ACK", size: 11 },
+  { kind: "text", label: "nmap", accent: true, size: 11 },
+  { kind: "text", label: "GPG", size: 11 },
   { kind: "glyph", glyph: "shield", accent: true, size: 16 },
   { kind: "glyph", glyph: "lock", accent: true, size: 15 },
+  { kind: "glyph", glyph: "key", accent: true, size: 16 },
+  { kind: "glyph", glyph: "target", accent: true, size: 15 },
 
   // Cloud, infra & architectural marks
   { kind: "glyph", glyph: "hex", size: 16 },
@@ -168,6 +182,32 @@ function drawGlyph(
       ctx.strokeRect(-bw / 2, -bh * 0.15, bw, bh);
       ctx.beginPath();
       ctx.arc(0, -bh * 0.15, bw * 0.3, Math.PI, 0);
+      ctx.stroke();
+      break;
+    }
+    case "key": {
+      ctx.beginPath();
+      ctx.arc(-r * 0.45, 0, r * 0.34, 0, Math.PI * 2);
+      ctx.moveTo(-r * 0.11, 0);
+      ctx.lineTo(r * 0.86, 0);
+      ctx.moveTo(r * 0.54, 0);
+      ctx.lineTo(r * 0.54, r * 0.32);
+      ctx.moveTo(r * 0.82, 0);
+      ctx.lineTo(r * 0.82, r * 0.28);
+      ctx.stroke();
+      break;
+    }
+    case "target": {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+      ctx.moveTo(0, -r * 0.95);
+      ctx.lineTo(0, -r * 0.42);
+      ctx.moveTo(0, r * 0.42);
+      ctx.lineTo(0, r * 0.95);
+      ctx.moveTo(-r * 0.95, 0);
+      ctx.lineTo(-r * 0.42, 0);
+      ctx.moveTo(r * 0.42, 0);
+      ctx.lineTo(r * 0.95, 0);
       ctx.stroke();
       break;
     }
