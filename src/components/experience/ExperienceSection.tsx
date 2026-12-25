@@ -1,6 +1,7 @@
 import { experience } from "@/data/portfolio";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/motion/Reveal";
+import MobileExpandableDetails from "@/components/ui/MobileExpandableDetails";
 
 const ExperienceSection = () => {
   return (
@@ -48,19 +49,24 @@ const ExperienceSection = () => {
                   {item.description}
                 </p>
 
-                <ul className="flex flex-col gap-2 pt-1">
-                  {item.responsibilities.map((resp) => (
-                    <li
-                      key={resp}
-                      className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2.5 leading-relaxed"
-                    >
-                      <span className="font-mono text-xs text-[var(--color-accent-text)] mt-0.5">
-                        $
-                      </span>
-                      <span>{resp}</span>
-                    </li>
-                  ))}
-                </ul>
+                <MobileExpandableDetails
+                  expandLabel="View key responsibilities"
+                  collapseLabel="Hide responsibilities"
+                >
+                  <ul className="flex flex-col gap-2 pt-1">
+                    {item.responsibilities.map((resp) => (
+                      <li
+                        key={resp}
+                        className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2.5 leading-relaxed"
+                      >
+                        <span className="font-mono text-xs text-[var(--color-accent-text)] mt-0.5">
+                          $
+                        </span>
+                        <span>{resp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </MobileExpandableDetails>
 
                 <div className="flex flex-wrap gap-1.5 pt-2">
                   {item.tech.map((t) => (

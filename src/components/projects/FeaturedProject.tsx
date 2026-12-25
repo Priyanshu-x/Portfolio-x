@@ -1,6 +1,7 @@
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 import Reveal from "@/motion/Reveal";
+import MobileExpandableDetails from "@/components/ui/MobileExpandableDetails";
 import BlackBoxDiagram from "./BlackBoxDiagram";
 import WfaOverviewVisual from "./WfaOverviewVisual";
 import ProjectScreenshotFeed from "./ProjectScreenshotFeed";
@@ -82,36 +83,41 @@ const FeaturedProject = ({ project, reversed = false }: FeaturedProjectProps) =>
             {project.description}
           </p>
 
-          {/* Problem Statement */}
-          <div className="pt-4 border-t border-[var(--color-border)]">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
-              Problem
-            </h4>
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              {project.problem}
-            </p>
-          </div>
+          <MobileExpandableDetails
+            expandLabel="Read problem & highlights"
+            collapseLabel="Hide problem & highlights"
+          >
+            {/* Problem Statement */}
+            <div className="pt-4 border-t border-[var(--color-border)]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-muted)] mb-1.5">
+                Problem
+              </h4>
+              <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                {project.problem}
+              </p>
+            </div>
 
-          {/* Implementation Highlights */}
-          <div className="pt-4 border-t border-[var(--color-border)]">
-            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-muted)] mb-2">
-              Highlights
-            </h4>
-            <ul className="flex flex-col gap-2">
-              {project.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2 leading-relaxed"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent-text)] shrink-0"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+            {/* Implementation Highlights */}
+            <div className="pt-4 border-t border-[var(--color-border)]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-text-muted)] mb-2">
+                Highlights
+              </h4>
+              <ul className="flex flex-col gap-2">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2 leading-relaxed"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1 w-1 rounded-full bg-[var(--color-accent-text)] shrink-0"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </MobileExpandableDetails>
 
           {/* Tech Stack */}
           <div className="pt-4 border-t border-[var(--color-border)]">
