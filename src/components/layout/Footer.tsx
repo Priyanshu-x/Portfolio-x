@@ -13,7 +13,7 @@ const Footer = ({ onOpenTerminal }: FooterProps) => {
   };
 
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-secondary)]">
+    <footer className="border-t border-[var(--color-border)] text-[var(--color-text-secondary)]">
       <div className="editorial-container py-12 md:py-16">
         <div className="editorial-grid items-start gap-y-10">
           {/* Identity Column */}

@@ -18,7 +18,7 @@ const NormalMode = ({ onOpenTerminal, onOpenResume }: NormalModeProps) => {
     <main className="relative z-10">
       <HeroSection onOpenResume={onOpenResume} />
 
-      <div className="relative z-20 bg-[var(--color-bg)]">
+      <div className="relative z-20">
         <AboutSection onOpenResume={onOpenResume} />
         <ProjectsSection />
         <SkillsSection />

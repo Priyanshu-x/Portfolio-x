@@ -29,7 +29,7 @@ const SkillsSection = () => {
   return (
     <section
       id="skills"
-      className="editorial-section border-b border-[var(--color-border)] bg-[var(--color-bg)]"
+      className="editorial-section border-b border-[var(--color-border)]"
     >
       <div className="editorial-container">
         <SectionHeading

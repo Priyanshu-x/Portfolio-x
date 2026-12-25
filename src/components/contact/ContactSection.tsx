@@ -190,7 +190,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="editorial-section bg-[var(--color-bg)]">
+    <section id="contact" className="editorial-section">
       <div className="editorial-container">
         <div className="editorial-grid items-start gap-y-12">
           {/* Left Column — Editorial Heading & Direct Channels */}

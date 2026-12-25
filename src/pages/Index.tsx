@@ -6,6 +6,7 @@ import NormalMode from "@/components/portfolio/NormalMode";
 import TerminalMode from "@/components/portfolio/TerminalMode";
 import ResumeModal from "@/components/portfolio/ResumeModal";
 import CursorAmbientLight from "@/motion/CursorAmbientLight";
+import FloatingTechBackground from "@/motion/FloatingTechBackground";
 import { usePortfolioTheme } from "@/hooks/usePortfolioTheme";
 
 const Index = () => {
@@ -64,6 +65,7 @@ const Index = () => {
       }`}
     >
       <CursorAmbientLight disabled={isTerminalMode} />
+      <FloatingTechBackground disabled={isTerminalMode} />
       <ScrollProgress disabled={isTerminalMode} />
       <Navbar
         isTerminalMode={isTerminalMode}

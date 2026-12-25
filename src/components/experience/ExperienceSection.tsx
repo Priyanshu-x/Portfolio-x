@@ -6,7 +6,7 @@ const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="editorial-section border-b border-[var(--color-border)] bg-[var(--color-bg)]"
+      className="editorial-section border-b border-[var(--color-border)]"
     >
       <div className="editorial-container">
         <SectionHeading

@@ -67,7 +67,7 @@ const HeroSection = ({ onOpenResume }: HeroSectionProps) => {
   return (
     <section
       aria-label="Introduction"
-      className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-bg)] flex items-end lg:items-center pt-20 pb-6 md:pt-24 md:pb-12 lg:py-24"
+      className="relative min-h-[100svh] w-full overflow-hidden flex items-end lg:items-center pt-20 pb-6 md:pt-24 md:pb-12 lg:py-24"
     >
       {/* Layer 1 — Environment: warm canvas depth & wavy grid */}
       <div
