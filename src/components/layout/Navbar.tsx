@@ -1,4 +1,5 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, Command as CommandIcon, Sun, Moon } from "lucide-react";
 import { PortfolioTheme } from "@/hooks/usePortfolioTheme";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -21,9 +22,34 @@ const Navbar = ({
   theme,
   onToggleTheme,
 }: NavbarProps) => {
+  const reducedMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("about");
+  const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
+  const [bulletSpin, setBulletSpin] = useState(0);
+  const prevTargetIdxRef = useRef(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const bulletTargetId = hoveredNavId ?? activeSection;
+
+  useEffect(() => {
+    if (hoveredNavId !== null) return;
+    const activeIdx = NAV_ITEMS.findIndex((item) => item.id === activeSection);
+    if (activeIdx >= 0) {
+      prevTargetIdxRef.current = activeIdx;
+    }
+  }, [activeSection, hoveredNavId]);
+
+  const updateHoveredNav = (nextId: string | null) => {
+    setHoveredNavId(nextId);
+    const resolvedId = nextId ?? activeSection;
+    const nextIdx = NAV_ITEMS.findIndex((item) => item.id === resolvedId);
+    if (nextIdx >= 0 && nextIdx !== prevTargetIdxRef.current) {
+      const dir = nextIdx > prevTargetIdxRef.current ? 1 : -1;
+      prevTargetIdxRef.current = nextIdx;
+      setBulletSpin((prev) => prev + dir * 240);
+    }
+  };
 
   // Track scroll depth for subtle header compression and surface opacity
   useEffect(() => {
@@ -118,31 +144,108 @@ const Navbar = ({
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links — Rolling Roulette Bullet & Slot Text Roll */}
           {!isTerminalMode && (
-            <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
+            <nav
+              aria-label="Primary"
+              onMouseLeave={() => updateHoveredNav(null)}
+              className="hidden md:flex items-center gap-0.5"
+            >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
+                const isHovered = hoveredNavId === item.id;
+                const hasBullet = bulletTargetId === item.id;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
+                    data-nav-id={item.id}
+                    data-bullet-active={hasBullet ? "true" : "false"}
+                    onMouseEnter={() => updateHoveredNav(item.id)}
+                    onFocus={() => updateHoveredNav(item.id)}
+                    onBlur={() => updateHoveredNav(null)}
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavigate(item.href);
                     }}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative px-3 py-1.5 text-[13px] font-medium transition-colors rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
-                      isActive
+                    className={`group/nav relative inline-flex items-center pl-4 pr-2.5 py-1.5 text-[13px] font-medium transition-colors rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+                      isActive || isHovered
                         ? "text-[var(--color-text)]"
                         : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
                     }`}
                   >
-                    {item.label}
+                    {hasBullet && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1.5 inset-y-0 flex items-center pointer-events-none"
+                      >
+                        <motion.span
+                          layoutId="navbar-rollet-bullet"
+                          data-rollet-bullet
+                          animate={
+                            reducedMotion ? { rotate: 0 } : { rotate: bulletSpin }
+                          }
+                          transition={{
+                            layout: { type: "spring", stiffness: 420, damping: 28 },
+                            rotate: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                          }}
+                          className="inline-flex items-center justify-center"
+                        >
+                          <svg
+                            width="7"
+                            height="7"
+                            viewBox="0 0 8 8"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle
+                              cx="4"
+                              cy="4"
+                              r="3.2"
+                              fill="var(--color-accent-text)"
+                            />
+                            <circle
+                              cx="5.2"
+                              cy="2.8"
+                              r="0.85"
+                              fill="var(--color-bg)"
+                            />
+                          </svg>
+                        </motion.span>
+                      </span>
+                    )}
+
+                    <span
+                      className={`relative inline-flex flex-col h-[1.4em] overflow-hidden leading-[1.4em] transition-transform duration-200 ${
+                        hasBullet && !reducedMotion ? "translate-x-0.5" : "translate-x-0"
+                      }`}
+                    >
+                      <span
+                        className={`block transition-transform duration-300 ease-out ${
+                          isHovered && !reducedMotion
+                            ? "-translate-y-full"
+                            : "translate-y-0"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`block text-[var(--color-accent-text)] transition-transform duration-300 ease-out ${
+                          isHovered && !reducedMotion
+                            ? "-translate-y-full"
+                            : "translate-y-0"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </span>
+
                     <span
                       aria-hidden="true"
-                      className={`absolute left-3 right-3 -bottom-0.5 h-[1.5px] bg-[var(--color-accent-text)] transition-opacity duration-200 ${
-                        isActive ? "opacity-100" : "opacity-0"
+                      className={`absolute left-4 right-2.5 -bottom-0.5 h-[1.5px] bg-[var(--color-accent-text)] transition-opacity duration-200 ${
+                        isActive && !hoveredNavId ? "opacity-100" : "opacity-0"
                       }`}
                     />
                   </a>
