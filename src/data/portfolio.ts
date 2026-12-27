@@ -315,7 +315,7 @@ export const certifications: CertificationItem[] = [
   {
     name: "TryHackMe — Top 5% Learner",
     issuer: "TryHackMe",
-    note: "77+ completed rooms across OWASP Top 10, Web Security, OSINT, Linux, Networking, and Privilege Escalation. Badges: OWASP Top 10, OhSINT, Hash Cracker, Blue, cat linux.txt, Cyber Ready.",
+    note: "235+ day learning streak and 77+ completed rooms across OWASP Top 10, Web Security, OSINT, Linux, Networking, and Privilege Escalation. Badges: OWASP Top 10, OhSINT, Hash Cracker, Blue, cat linux.txt, Cyber Ready.",
     verificationUrl: "https://tryhackme.com/p/pr1yanshu",
   },
 ];
